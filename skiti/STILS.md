@@ -19,7 +19,13 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
 - **Garums 30-45 s**, 12-20 kadri + beigu kadrs.
 - **Pirmais kadrs:** POV teksts + pirmā replika redzama jau nultajā kadrā. Galvenā doma skaidra līdz 5. sekundei.
 - **Subtitri** = replikas. Īsas (līdz ~25 rakstzīmēm), lai ietilpst 1-2 rindās; Inter Bold 80 px.
-- **Balsis:** sintētiskas latviešu balsis (espeak-ng, `apt-get install -y espeak-ng`), katram varonim savs tonis, viegli "retro" apstrādātas. Ja espeak-ng neinstalējas, `render(..., voices=False)` (tikai subtitri) un to pasaka atskaitē.
+- **Balsis: TIKAI ElevenLabs (Ervīna rīkojums 2026-12-27). NEKAD espeak robotbalss un nekad jauktas balsis.**
+  - Modelis `eleven_v4`, `generations_count` 1, viens ElevenLabs "flow" katram skitam (`creative_create_flow`).
+  - Balsis: A = Ervīns -> **Chris** `iP95p4xoKVk53GoZ742B`; B = Kolēģis -> **Roger** `CwhRBWXzGAHq8TQ4Fs17`; C = Inspektors/tehniķis -> **Callum** `N2lVS1w4EtoT3dr4eOWO`; tālrunis/sieviete -> **Marta** (latviešu) `OJnzRL2uKAiSCLcAg9fP`; aparāts/smieklīgs tēls -> **Will** `bIHbv24MWmeRgasZH58o` ar `[high voice]`.
+  - Emociju birkas kvadrātiekavās replikas sākumā (`[annoyed]`, `[whispers]`, `[sighs]`, `[excited]`, `[crying]`...). Subtitros birkas NERAKSTA.
+  - **Bezmaksas plāns ļauj tikai VIENU ģenerēšanu vienlaikus.** Sūti replikas pa vienai: `creative_generate_speech` -> `creative_get_flow_run_status` līdz completed -> lejupielādē `download_url` ar curl uz `skiti/balsis/<stāsts>/vo_<kadra nr>.mp3` -> nākamā. Ja atbild "busy", pagaidi ~60 s (`sleep 60`) un mēģini to pašu repliku vēlreiz; kopā ne vairāk kā ~12 mēģinājumi skitam.
+  - Renderē ar `BALSIS=skiti/balsis/<stāsts>`. Dzinējs pats apstājas ar kļūdu, ja kādai replikai trūkst balss.
+  - Ja ElevenLabs nav pieejams vai visas balsis nesanāk: renderē BEZ balsīm (tikai subtitri + skaņas efekti, `BALSIS` neuzstāda) un to pasaki atskaitē. Robotbalsi neizmanto nekad.
 - **Skaņa:** kluss lo-fi ritms + skaņas efekti (zvans, klauvējiens, tikšķis, "dun"). Nekādas licencētas mūzikas.
 - **Struktūra:** situācija -> atkārtojums, kas eskalē (piem. "Jānis zina" 3x) -> pagrieziens/negaidīta pēdējā frāze -> beigu kadrs ar aicinājumu. Joks balstās uz ĪSTU sāpi (termiņi, Excel, viens cilvēks zina, papīrs), nevis uz klienta izsmiešanu.
 
@@ -34,6 +40,6 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
 1. Paņem nākamo stāstu ar statusu `gaida` no `skiti/STASTI.md`.
 2. Uzraksti scenāriju kā tekstu (POV rinda + visas replikas + beigu kadra teksts) un pārlasi kopā: vai joks strādā, vai eskalācija ir, vai pēdējā frāze ir negaidīta.
 3. Izveido `skiti/stasti/GGGG-MM-DD-<isais-nosaukums>.py` pēc parauga faila. Jaunus rekvizītus/ainas zīmē kā funkcijas `scenes={"nosaukums": f(ctx, t, rel, info)}` tajā pašā plakano poligonu stilā (`poly`, `oct_`, `draw_char`). Ja aina noderēs vēlāk, pārcel to uz `dzinejs.py`.
-4. `python3 skiti/stasti/<fails>.py reels/GGGG-MM-DD-skits-<nosaukums>.mp4`
-5. Pārbaude: izvelc kadrus ar `ffmpeg -ss T -i ... -frames:v 1`, apskati vismaz pirmo, vienu vidū un beigu kadru (garumzīmes, subtitri neaizsedz seju, viens oranžs akcents). `ffprobe`: 1080x1920, 30 fps, 30-45 s, ir audio. Vēlams < 8 MB.
+4. Ģenerē ElevenLabs balsis (sk. "Balsis") uz `skiti/balsis/<fails bez .py>/`, tad `BALSIS=skiti/balsis/<fails bez .py> python3 skiti/stasti/<fails>.py reels/GGGG-MM-DD-skits-<nosaukums>.mp4`. Stāsta skriptā `__main__` daļu ņem no parauga (tā nolasa `BALSIS` mapi un padod `voice_files`).
+5. Pārbaude (arī skaņa: `ffmpeg -i fails.mp4 -af volumedetect -vn -f null -` - jābūt dzirdamam audio; balsis tikai ElevenLabs): izvelc kadrus ar `ffmpeg -ss T -i ... -frames:v 1`, apskati vismaz pirmo, vienu vidū un beigu kadru (garumzīmes, subtitri neaizsedz seju, viens oranžs akcents). `ffprobe`: 1080x1920, 30 fps, 30-45 s, ir audio. Vēlams < 8 MB.
 6. Vāks: pirmais kadrs kā PNG.

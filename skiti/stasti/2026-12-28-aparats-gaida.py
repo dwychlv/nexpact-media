@@ -154,6 +154,6 @@ if __name__ == "__main__":
     render(SHOTS, pov=["POV: aparāts gaida", "lielo apkopi"], out=sys.argv[1],
            scenes={"aparats": scene_aparats, "planshete": scene_planshete},
            sfx={"aparats": sfx_aparats, "planshete": sfx_planshete},
-           accent_words=("lielā", "Lielā", "Jānis"), voice_files=vf, voices=True,
+           accent_words=("lielā", "Lielā", "Jānis"), voice_files=vf,
            end_head=[("APKOPES", WHITE), ("NEAIZMIRST", WHITE), ("SISTĒMA", ORG)],
            end_body=["Raksti TERMIŅI –", "parādīsim sistēmu."])

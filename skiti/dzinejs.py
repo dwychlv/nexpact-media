@@ -367,10 +367,22 @@ def _speech(shots, workdir, voices, voice_files=None):
     return out, speech
 
 def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI"), end_head=None, end_body=None,
-           voices=True, brand="NEXPACT", voice_files=None, retro_voice=True):
+           voices=False, brand="NEXPACT", voice_files=None, retro_voice=True, require_all_voices=None):
+    """voices=True ieslēdz espeak robotbalsi (Ervīns to NEGRIB - neizmanto).
+    voice_files={kadra_nr: ceļš} - ElevenLabs balsis. Ja tās dotas, VISĀM replikām jābūt balsij
+    (require_all_voices), citādi renderēšana apstājas ar kļūdu - nekad nejauc balsis.
+    Bez voice_files un voices=False: tikai subtitri + skaņas efekti."""
     import os, tempfile
     scenes = scenes or {}; sfx = sfx or {}
     work = tempfile.mkdtemp()
+    if require_all_voices is None: require_all_voices = bool(voice_files)
+    if voice_files and voices:
+        raise ValueError("Nejauc ElevenLabs balsis ar espeak robotbalsi (voices=True kopā ar voice_files).")
+    if require_all_voices:
+        missing = [k for k, sh in enumerate(shots)
+                   if sh[2] and (sh[1] or sh[0] == "phone") and sh[0] != "door" and k not in (voice_files or {})]
+        if missing:
+            raise ValueError(f"Trūkst ElevenLabs balss kadriem {missing}. Ģenerē tās vai renderē bez balsīm (voice_files={{}}).")
     SHOTS, SPEECH = _speech(shots, work, voices, voice_files)
     DUR = sum(s[3] for s in SHOTS)
     starts = np.cumsum([0] + [s[3] for s in SHOTS])[:-1]
