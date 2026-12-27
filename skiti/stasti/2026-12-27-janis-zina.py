@@ -26,4 +26,11 @@ SHOTS = [
 ]
 
 if __name__ == "__main__":
-    render(SHOTS, pov=["POV: termiņus", "zina tikai Jānis"], out=sys.argv[1])
+    vf = {}
+    vdir = os.environ.get("BALSIS")   # mape ar ElevenLabs failiem vo_<kadra nr>.mp3
+    if vdir:
+        for k in range(len(SHOTS)):
+            for ext in ("mp3", "wav"):
+                p = os.path.join(vdir, f"vo_{k}.{ext}")
+                if os.path.exists(p): vf[k] = p
+    render(SHOTS, pov=["POV: termiņus", "zina tikai Jānis"], out=sys.argv[1], voice_files=vf, voices=(not vf))
