@@ -1,0 +1,88 @@
+# NexPact skitu stāstu bibliotēka
+
+Ikdienas uzdevums ņem **pirmo stāstu no augšas ar statusu `gaida`**, uztaisa to pēc `STILS.md`, publicē un nomaina statusu uz `publicēts GGGG-MM-DD (Post id ...)`.
+Statusi: `gaida` | `publicēts ...` | `NEPUBLICĒT AUTOMĀTISKI` (gaida Ervīna lēmumu).
+Varoņi: Ervīns (A), Kolēģis (B), Inspektors/tehniķis (C), Jānis (nekad nav uz vietas), Klients, Jaunais kolēģis. Katrs beidzas ar NexPact beigu kadru un vienu aicinājumu (noklusēti "Raksti TERMIŅI – parādīsim sistēmu.").
+
+## Apstiprinātās funkcijas
+
+**Ugunsdrošības sistēma** (Ervīns atsūtīja 2026-12-27; klienta nosaukumu NEKAD nelieto):
+- Grāmatvedība: dokumentu uzskaite pēc Grāmatvedības likuma, e-rēķini, VID EDS (PVN atskaites ar pielikumiem, eksports), divkāršais ieraksts, bankas izrakstu imports un maksājumu sasaiste, debitoru/kreditoru kontrole, finanšu pārskati jebkurā brīdī, rēķini un kredītrēķini ar automātisku numerāciju (PDF latviski, e-pasts).
+- Noliktava: preču katalogs (aparāti pēc tipa un tilpuma), atlikumi un kustība (atlikums nekad netiek labots "ar roku"), pārdošana planšetē (automātiski noraksta atlikumu, izveido aparātus ar apkopju grafiku, izraksta rēķinu un pavadzīmi), piedāvājumi (apstiprināts piedāvājums ar vienu klikšķi kļūst par pārdošanu), pakalpojumi ar automātisku materiālu norakstīšanu (uzlīmes, pulveris), aparātu uzskaite ar sērijas numuru un apkopju grafiku (mazā katru gadu, lielā katru 5. gadu), partneri (klienta kartiņa ar pārdošanām, rēķiniem, aparātiem, apkopju vēsturi), analītikas atskaites.
+- Atgādinājumi: apkopju atgādinājumi klientiem e-pastā (piem. 30, 14 un 7 dienas pirms un pēc nokavēšanas), nosūtīto atgādinājumu žurnāls, klientu bez e-pasta saraksts zvanīšanai, logs "Apkopes šomēnes"; minimālā atlikuma brīdinājumi un saraksts "Jāpapildina"; parādu atgādinājumi un salīdzināšanas akti.
+- Kopīgi: lietotāju lomas un tiesības, viss latviski, dators/planšete/telefons, izdotie dokumenti netiek dzēsti (labo ar kredītrēķinu), pilns audita žurnāls, automātiskas rezerves kopijas.
+
+**Mechly** (autoservisi, mechly.cc): darba pasūtījumi ar statusiem, dienas grafiks, rēķini, klientu un auto vēsture, ieņēmumu pārskats, klientu portāls.
+
+**Liftu apkopes sistēma un Apsekotājs (ēku apsekošana):** precīzas funkcijas vēl NAV apstiprinātas. Šajos skitos rādi tikai vispārīgo: termiņi un vēsture vienā sistēmā, redzami visai komandai. Nekādas konkrētas funkcijas, kamēr Ervīns tās neatsūta.
+
+---
+
+## Rinda (prioritāte no augšas)
+
+### Ugunsdrošība (balstīts uz apstiprinātajām funkcijām)
+1. **Jānis zina** — `gaida` (GATAVS: `skiti/stasti/2026-12-27-janis-zina.py`, vienkārši renderē un publicē). Uz katru jautājumu "Jānis zina"; Jānis atvaļinājumā, Excel viņa datorā, parole arī. Klauvē inspektors. Beigas: "Jānis zināja."
+2. **Aparāts gaida piecus gadus** — `gaida`. Ugunsdzēšamais aparāts ar sejiņu stūrī. 1. gads: mazā apkope, laimīgs. Gadi iet, viņš gaida lielo; uz viņa zirneklis savij tīklu, zirneklim izaug mazbērni. Ar sistēmu: lielā apkope 5. gadā ieplānota pati. Aparāts: "…Viņi atcerējās." *Funkcija:* apkopju grafiks (mazā katru gadu, lielā katru 5. gadu).
+3. **30, 14, 7** — `gaida`. Agrāk klients zvana dusmīgs: "Jūs aizmirsāt par mums!" Tagad sistēma raksta 30, 14 un 7 dienas iepriekš. Klients pēc trešā e-pasta: "Labi, labi, nāciet!" *Funkcija:* apkopju atgādinājumi klientiem.
+4. **Kur pazuda pulveris?** — `gaida`. Noliktavā trūkst 3 kg pulvera, visi skatās cits uz citu kā detektīvfilmā. Sistēmā: norakstīts uzpildei otrdien. Kolēģis noliek lupu un detektīva cepuri. *Funkcija:* atlikumi un kustība, automātiska materiālu norakstīšana.
+5. **Pārdod planšetē** — `gaida`. Tehniķis pārdod 10 aparātus, nospiež "Saglabāt": rēķins, pavadzīme un apkopju grafiks gatavi, atlikums samazināts. Klients: "Tas arī viss?" – "Tas arī viss." Klients aizdomīgi: "…Nav jāparakstās trijos eksemplāros?" *Funkcija:* pārdošana planšetē.
+6. **Bez e-pasta** — `gaida`. Klientam nav e-pasta, tikai fiksētais tālrunis. Sistēma viņu ieliek zvanāmo sarakstā. Klients: "Kā jūs zinājāt?" – "Sistēma." – "Kas tā tāda?" – *pauze* – "Mūsdienu Jānis." *Funkcija:* klientu bez e-pasta saraksts zvanīšanai.
+7. **Jāpapildina** — `gaida`. Agrāk: tehniķis atver kasti pie klienta, uzlīmju nav, lēnām paskatās kamerā. Tagad: no rīta saraksts "Jāpapildina" ar ieteicamo daudzumu un piegādātāju. *Funkcija:* minimālā atlikuma brīdinājumi.
+8. **Neviens neko nedzēš** — `gaida`. Kāds "nejauši" izdzēsa rēķinu. Kolēģis: "Tas nebiju es." Sistēmā redzams, kurš, kad un ko. Kolēģis: "…Tas biju es." Labo ar kredītrēķinu, bez panikas. *Funkcija:* audita žurnāls, dokumenti netiek dzēsti.
+9. **VID termiņš** — `gaida`. 19. datuma vakars, grāmatvede apaugusi ar Excel lapām. Otrā versija: PVN atskaite ar pielikumiem gatava, eksports uz EDS, viņa iet mājās; pārējie skatās pakaļ. *Funkcija:* PVN atskaites un eksports uz VID EDS.
+10. **Parāds, ko visi aizmirsa** — `gaida`. Klients nav maksājis trīs mēnešus, neviens nepamanīja. Sistēma pieklājīgi atgādina. Klients zvana: "Atvainojos, aizmirsu!" Vadītājs klusi: "Mēs arī." *Funkcija:* parādu atgādinājumi.
+11. **Piedāvājums ar vienu klikšķi** — `gaida`. Klients saka "Jā!". Agrāk viss jāpārraksta: rēķins, pavadzīme, grafiks. Tagad viens klikšķis. Kolēģis gaida pārrakstīšanu, tā nesākas, viņš nezina, ko darīt ar rokām. *Funkcija:* piedāvājums -> pārdošana.
+12. **Jānis atgriežas** — `gaida`. Turpinājums 1. stāstam: Jānis atgriežas iedegis: "Ko es nokavēju?" Visas pārbaudes izdarītas, atgādinājumi atnāca laikā. Jānis: "Tad… kam es esmu vajadzīgs?" Ervīns: "Atvaļinājumam." *Funkcija:* apkopju atgādinājumi, logs "Apkopes šomēnes".
+
+### Liftu apkope (tikai vispārīgās funkcijas)
+13. **Iestrēdzis ar Excel** — `gaida`. Kolēģis nes vienīgo klēpjdatoru ar liftu termiņiem, lifts iestrēgst starp stāviem. Uz sienas apkopes uzlīme ar pagājušu datumu. Kolēģis lēnām paskatās kamerā.
+14. **Liftu čukstētājs** — `gaida`. Vecais meistars pieliek ausi liftam: "Šis grib apkopi." Jaunais: "Kā tu zini?" Pauze. "Sistēma atsūtīja atgādinājumu." Parāda telefonu.
+15. **47 ziņas** — `gaida`. Mājas čata grupā 47 ziņas "Kad lifts???", telefons vibrē pāri galdam un nokrīt. Otrā versija: apkopes grafiks zināms, klusums. Viena ziņa: "Paldies."
+16. **Cik liftu?** — `gaida`. Pirmdienas sapulce: "Cik liftiem šomēnes apkope?" Trīs darbinieki - trīs dažādi skaitļi, viens saka "daudz". Ervīns pagriež ekrānu ar sistēmu, visi kopā nopūšas.
+
+### Apsekotājs / būvju tehniskā apsekošana (10 gadi; tikai vispārīgās funkcijas)
+17. **Plaisa, kas atgādina Latviju** — `gaida`. Apsekotājs nofotografē plaisu. "10 gadus vēlāk." Foto neviens neatrod, plaisa izaugusi un izskatās pēc Latvijas kartes. "Šī ir tā pati?" – "Kurzeme sakrīt."
+18. **4000 fotogrāfiju** — `gaida`. Pasūtītājs: "Atsūtiet jumta foto." Apsekotājs ritina: kaķis, brokastis, kaķis, plaisa, kaķis… Kaut kur ir jumts.
+19. **atzinums_GALA_v12.docx** — `gaida`. Apsekotājs aizsūta nepareizo versiju. Pasūtītājs: "?". Aizsūta v13. Pasūtītājs: "??".
+20. **Desmit gadus vēlāk** — `gaida`. Titri "2036". Visi sirmi, Kolēģim bārda līdz grīdai. Sistēma atgādina par atkārtotu apsekošanu. Ervīns: "Viņa atcerējās."
+
+### Vispārīgie (termiņi, Excel, skaitļi, godīgums)
+21. **GALA_galīgais_v7** (spiedieniekārtas) — `gaida`. "Kurš fails ir pareizais?" "termini_GALA", "termini_GALA2", "termini_GALA_īstais". Inspektors: "Kuru jūs rādīsiet man?"
+22. **Desmit gadi ir ilgs laiks** (energosertifikācija, 10 gadi) — `gaida`. "Kas taisīja šo sertifikātu?" – "Cilvēks, kas te vairs nestrādā." – "Kur faili?" – "Viņa datorā." – "Kur dators?" – pauze – "Utilizēts."
+23. **Četri gadi paskrien** (ūdens skaitītāji, 4 gadi) — `gaida`. "Kad pēdējo reizi verificējām?" – "Nesen." – "Cik nesen?" – "Tajā gadā, kad bija tas lielais sniegs." Tuvplāns datumam uz skaitītāja.
+24. **Kuģis iziet rīt** (kuģu glābšanas aprīkojums, 1 un 5 gadi) — `gaida`. Excel rāda gada pārbaudi, piecu gadu pārbaudi neviens neierakstīja. "Mēs izejam rīt." – "Jūs izejat… pēc pārbaudes."
+25. **Paralēlie cikli** (spiedieniekārtas) — `gaida`. Kolēģis zīmē uz tāfeles ciklus, tāfele beidzas, turpina uz sienas, tad uz griestiem. Ervīns: "Un kur ir nākamais mēnesis?"
+26. **Divi Exceli** (būvju apsekošana) — `gaida`. Diviem kolēģiem savs fails, datumi nesakrīt, strīds. Beigās abi kopā: "Zvanām Jānim."
+27. **Excel ir labs** (metroloģija) — `gaida`. Ervīns aizstāv Excel: "Tas strādā!" Kolēģis: "Strādā. Kamēr Jānis te." Tukšs krēsls.
+28. **Mums ir Excel** (NexPact pašironija) — `gaida`. Montāža: seši tēli uz mūsu vēstuli atbild "Mums ir Excel." Septītais: "…mums ir Excel, bet Jānis aizgāja."
+29. **Kolonna, ko kāds izdzēsa** (ūdens skaitītāji) — `gaida`. Kolēģis "nedaudz sakārtoja" tabulu, kolonnas "Nākamā verificēšana" vairs nav. Ctrl+Z līdz vakardienai.
+30. **Filtrs** (ugunsdrošība) — `gaida`. "Kāpēc šomēnes nav nevienas pārbaudes?" – ilga pauze – "Kāds atstāja ieslēgtu filtru."
+31. **85 ēkas, viena galva** — `gaida`. "Cik ēkām šomēnes pārbaude?" Kolēģis skaita uz pirkstiem, aizņemas inspektora pirkstus. Beigās: "85 ēkas. Simtiem datumu."
+32. **600 energosertifikātu** — `gaida`. Kolēģis izdrukā termiņu sarakstu, printeris neapstājas, papīrs iet pa durvīm līdz ielai.
+33. **500 vēstules** — `gaida`. Skaita atbildes uz vēstulēm: atvilktnē krājas kartītes "Mums ir Excel". Viena kartīte: "Parādiet." Beigas: "Mēs parādām."
+34. **Simtiem datumu, viena līmlapiņa** (liftu apkope) — `gaida`. Uz monitora viena dzeltena lapiņa ar 40 datumiem sīkā rokrakstā; Ervīns to pēta ar lupu.
+35. **Jaungada atgādinājums** (liftu apkope) — `gaida` (labāk ap Jaungadu). Salūts, visi priecīgi; Kolēģa telefonā līmlapiņas foto "2. janvārī lifti". Kurš rakstīja? Kuriem liftiem?
+36. **Pirmdienas rīts** (liftu apkope) — `gaida`. Ervīns ar kafiju: "Kas šonedēļ?" Kolēģis grib skriet pēc Excel, bet Ervīns jau atvēris sistēmu. Kolēģis lēnām noliek Excel atpakaļ.
+37. **Divi cikli vienai iekārtai** (kuģu glābšanas aprīkojums) — `gaida`. Kapteinis: "Kad nākamā?" Kolēģis: "Gada vai piecu gadu?" Kapteinis: "…Abas?" Sistēmā katram ciklam savs datums.
+38. **Jaunais kolēģis** (metroloģija) — `gaida`. Pirmā diena: "Kur ir termiņi?" Ervīns rāda uz Jāni, sienu, kladi, savu galvu. Otrā versija: uz vienu sistēmu. "Tas arī viss?" – "Tas arī viss."
+39. **Kurš brauc?** (būvju apsekošana) — `gaida`. Trīs tehniķi vienlaikus ierodas uz vienu objektu un saskrienas pie durvīm.
+40. **Datu modelis ar kartupeļiem** ("ko mēs taisām") — `gaida`. Ervīns uz galda izliek kartupeļus, burkānus, sīpolus: "Šis ir klients. Šis objekts. Šī iekārta. Šis termiņš." Kolēģis: "Un kur Excel?" Ervīns apēd burkānu.
+41. **Atskaite priekšniekam** (spiedieniekārtas) — `gaida`. "Cik pārbaudes šomēnes?" Kolēģis skaita uz pirkstiem; Ervīns nosauc skaitli un pagriež ekrānu.
+42. **Telefons nomirst** (ugunsdrošība) — `gaida`. Visi datumi Kolēģa telefonā, 1 % akumulatora, skrējiens pēc lādētāja, telefons nomirst. Ervīns: "Viss ir sistēmā. Ej mājās."
+43. **"Mēs gribam savu"** (godīgums kā solījums, liftu apkope) — `gaida`. Klients: "Mums vajag sistēmu kā lielajiem." Ervīns: "Ar 3 liftiem pietiek ar kalendāru. Godīga atbilde jau pirmajā sarunā." Klients pēc pauzes: "…Mums ir 3 lifti un 140 ugunsdzēšamie aparāti." – "Tad runāsim."
+44. **Excel nav ienaidnieks** (metroloģija) — `gaida`. Kolēģis: "Es mīlu savu Excel!" Ervīns: "Labi. Ielādējam to sistēmā." Tabula ieplūst sistēmā, Kolēģis noslauka asaru.
+45. **Dzimšanas diena** (energosertifikācija) — `gaida`. Kolēģim dzimšanas diena; viņš satraucies: "Bet kurš šodien skatās termiņus?!" Sistēmā šodienas darbi jau sadalīti. Viņš apēd kūku.
+46. **Atkārtotais brauciens** (skursteņslauķi) — `gaida`. Tehniķis brauc uz objektu: atslēga pie cita; otrreiz nav klienta; trešoreiz: "Mums jau bija pārbaude."
+47. **Klients zvana 22:00** (ūdens skaitītāji) — `gaida`. "Kad jūs atnāksiet?" Ervīns ar lukturīti meklē atbildi telefona sarakstē.
+48. **Kurš ir atbildīgs?** (spiedieniekārtas) — `gaida`. Sapulcē katrs rāda uz kaimiņu; beigās visi rāda uz tukšo Jāņa krēslu.
+49. **30 gadu klade** (metroloģija) — `gaida`. Meistars glabā visu kladē kopš 1995. gada. Pēdējā lapā: "Turpinājums nākamajā kladē." Nākamās nav.
+50. **Mums jau bija** (ugunsdrošība) — `gaida`. Tehniķis ierodas, klients: "Jūs bijāt vakar." – "Es neesmu bijis." – "Nu tad kāds cits jūsējais." Kamera pietuvina.
+51. **Cilpa: tiksimies pēc 10 gadiem** (energosertifikācija, īss) — `gaida`. "Nākamā reize pēc 10 gadiem." – "Kurš atcerēsies?" – "Sistēma." Cilpa uz sākumu.
+
+### Mechly (autoservisi) — NEPUBLICĒT AUTOMĀTISKI
+Ervīns vēl nav izlēmis, kurā lapā tos publicēt. NexPact uzdevums tos NEŅEM un NEKAD nepublicē Mechly kontā `1282388281613768`.
+- **M1. 14 zvani** — `NEPUBLICĒT AUTOMĀTISKI`. Meistars zem auto, klients zvana "Vai gatava?" vēl un vēl, ierodas pats, zvana viņa mamma. Ar Mechly klients redz statusu portālā, telefons klusē. Meistars: "…Vai viņš vispār vēl dzīvs?"
+- **M2. Arheoloģija** — `NEPUBLICĒT AUTOMĀTISKI`. Eļļas traips uz summas darba kartē; trīs cilvēki ar lupu: "40 vai 400?" Ar Mechly rēķins jau sistēmā.
+- **M3. Viņš bija zils** — `NEPUBLICĒT AUTOMĀTISKI`. "Ko darījāt pērn manam Golfam?" Meistars atceras tikai, ka tas bija zils. "Tas ir sarkans."
+- **M4. Pirmais sniegs** — `NEPUBLICĒT AUTOMĀTISKI`. Rinda līdz horizontam, pieraksti uz rokas, sienas, kolēģa muguras. *Funkcija:* dienas grafiks.
+- **M5. Grāmatvede zina** — `NEPUBLICĒT AUTOMĀTISKI`. "Cik šomēnes nopelnījām?" Grāmatvede: "Pateikšu nākammēnes." Ar Mechly skaitlis redzams šodien.

@@ -1,0 +1,39 @@
+# NexPact skitu stils (Ervīna apstiprināts 2026-12-27)
+
+Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darbu, kur termiņi, Excel un "viens cilvēks zina visu" noved līdz smieklīgai pēdējai frāzei. Paraugs: `skiti/stasti/2026-12-27-janis-zina.py` (Ervīnam patika).
+
+## Izskats
+- **PS2 / low-poly pikseļu stils.** Pasaule zīmēta ar plakaniem poligoniem 1080x1920 koordinātās, renderēta 270x480 un palielināta x4 ar rupjiem pikseļiem. Subtitri un POV teksts ir asi virsū.
+- **Varoņi** (dzinējā `skiti/dzinejs.py`):
+  - **A = Ervīns** (galvenais varonis, pēc Ervīna foto): īsi brūni mati ar uz augšu atsukātu priekšu, gaiša āda, zilganpelēkas acis, viegls smaids, melns džemperis ar apaļu kaklu. Fons: koka līstes + laterna.
+  - **B = Kolēģis**: tumšāka āda, īsi cirtaini mati, austiņas ar mikrofonu, zaļgana hūdija. Fons: birojs ar logiem.
+  - **C = Inspektors / tehniķis**: balta ķivere, atstarojošā veste, planšete. Fons: durvis.
+  - **Jānis**: blonds, saulesbrilles, havajiešu krekls. Gandrīz nekad nav birojā (pludmalē, uz pastkartes).
+  - Jauni tēli (klients, aparāts ar sejiņu u.c.) drīkst rasties, bet tajā pašā stilā (`draw_char` + jauna krāsu vārdnīca).
+- **Kompozīcija:** varonis lielā tuvplānā (`draw_char(..., 540, 975, 1.18)`), ķermenis sniedzas līdz ekrāna apakšai. POV teksts augšā (y 345-441), subtitri uz krūtīm zem zoda (sākot no y 1360, aug uz leju).
+- **Kustības:** ātri griezieni (1,2-2,5 s kadrs), galvas pagriezieni (opts `turn`, `look_cam`), noliekšanās un kustība runājot, kamera rokās (neliela šūpošanās), "stare" tuvinājums kā reakcija, rakstīšana pie klaviatūras.
+- **Krāsas:** NexPact oranžs #E4551C tikai VIENAM akcentam kadrā (atslēgas vārds subtitros, piem. "Jānis", vai viena detaļa kā līmlapiņa). Teksts #EDF0EF ar melnu kontūru.
+- **Beigu kadrs:** tīrs NexPact melnais stils: Archivo Black virsraksts 3 rindās (pēdējā oranža) + Inter aicinājums + mazs "NEXPACT". Viens aicinājums.
+
+## Teksts un skaņa
+- **Garums 30-45 s**, 12-20 kadri + beigu kadrs.
+- **Pirmais kadrs:** POV teksts + pirmā replika redzama jau nultajā kadrā. Galvenā doma skaidra līdz 5. sekundei.
+- **Subtitri** = replikas. Īsas (līdz ~25 rakstzīmēm), lai ietilpst 1-2 rindās; Inter Bold 80 px.
+- **Balsis:** sintētiskas latviešu balsis (espeak-ng, `apt-get install -y espeak-ng`), katram varonim savs tonis, viegli "retro" apstrādātas. Ja espeak-ng neinstalējas, `render(..., voices=False)` (tikai subtitri) un to pasaka atskaitē.
+- **Skaņa:** kluss lo-fi ritms + skaņas efekti (zvans, klauvējiens, tikšķis, "dun"). Nekādas licencētas mūzikas.
+- **Struktūra:** situācija -> atkārtojums, kas eskalē (piem. "Jānis zina" 3x) -> pagrieziens/negaidīta pēdējā frāze -> beigu kadrs ar aicinājumu. Joks balstās uz ĪSTU sāpi (termiņi, Excel, viens cilvēks zina, papīrs), nevis uz klienta izsmiešanu.
+
+## Stingrie noteikumi (no `nexpact-saturs` + Ervīna rīkojumiem)
+- Nav cenas. Nav neviena īsta klienta nosaukuma (arī ne no piedāvājumu dokumentiem). Nav "tahogrāfu".
+- Nozares tikai: spiedieniekārtu pārbaudes, kuģu glābšanas aprīkojums (1 un 5 gadi), ūdens skaitītāji (4 gadi), metroloģija, būvju tehniskā apsekošana (10 gadi), energosertifikācija (10 gadi), liftu apkope, ugunsdrošība, skursteņslauķi. Ugunsdzēšamajiem aparātiem: mazā apkope katru gadu, lielā katru 5. gadu.
+- Sistēmas funkcijas rādi TIKAI tās, kas apstiprinātas (sk. `STASTI.md` sadaļu "Apstiprinātās funkcijas"). Nesoli neko vairāk.
+- Produktu sauc "sistēma". Godīgums ir solījums ("Godīga atbilde jau pirmajā sarunā"), ne atteikums.
+- Gramatiku pārlasi vārdu pa vārdam (ģenitīvs pēc skaitļa, "sekot līdzi").
+
+## Kā uztaisīt jaunu skitu
+1. Paņem nākamo stāstu ar statusu `gaida` no `skiti/STASTI.md`.
+2. Uzraksti scenāriju kā tekstu (POV rinda + visas replikas + beigu kadra teksts) un pārlasi kopā: vai joks strādā, vai eskalācija ir, vai pēdējā frāze ir negaidīta.
+3. Izveido `skiti/stasti/GGGG-MM-DD-<isais-nosaukums>.py` pēc parauga faila. Jaunus rekvizītus/ainas zīmē kā funkcijas `scenes={"nosaukums": f(ctx, t, rel, info)}` tajā pašā plakano poligonu stilā (`poly`, `oct_`, `draw_char`). Ja aina noderēs vēlāk, pārcel to uz `dzinejs.py`.
+4. `python3 skiti/stasti/<fails>.py reels/GGGG-MM-DD-skits-<nosaukums>.mp4`
+5. Pārbaude: izvelc kadrus ar `ffmpeg -ss T -i ... -frames:v 1`, apskati vismaz pirmo, vienu vidū un beigu kadru (garumzīmes, subtitri neaizsedz seju, viens oranžs akcents). `ffprobe`: 1080x1920, 30 fps, 30-45 s, ir audio. Vēlams < 8 MB.
+6. Vāks: pirmais kadrs kā PNG.
