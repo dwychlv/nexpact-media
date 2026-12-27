@@ -334,12 +334,24 @@ VOICES = {"A": ("lv+m3", 48, 158), "B": ("lv+m1", 28, 148), "C": ("lv+m7", 62, 1
 CHAR_BY_SPK = {"A": ERV, "B": KOL, "C": INS}
 BG_BY_SPK = {"A": bg_wood, "B": bg_office, "C": bg_door}
 
-def _speech(shots, workdir, voices):
+def _load_audio(path):
+    """Ielādē jebkuru audio failu (mp3/wav) kā mono 44,1 kHz float masīvu (caur ffmpeg)."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, dtype=np.int16).astype(float) / 32768
+    nz = np.where(np.abs(a) > 0.01)[0]
+    return a[max(0, nz[0] - 400): nz[-1] + 400] if len(nz) else a
+
+def _speech(shots, workdir, voices, voice_files=None):
     speech, out = {}, []
+    voice_files = voice_files or {}
     for k, sh in enumerate(shots):
         scene, spk, text, dur, expr = sh[:5]; opts = sh[5] if len(sh) > 5 else {}
         key = spk if spk else ("phone" if scene == "phone" else None)
-        if voices and text and key in VOICES:
+        if k in voice_files:                       # gatavs balss fails (piem. ElevenLabs)
+            speech[k] = _load_audio(voice_files[k])
+            dur = max(dur, 0.12 + len(speech[k]) / 44100 + 0.35)
+        elif voices and text and key in VOICES:
             v, pitch, spd = VOICES[key]
             fn = f"{workdir}/vo_{k}.wav"
             subprocess.run(["espeak-ng", "-v", v, "-p", str(pitch), "-s", str(spd), "-w", fn, text.replace("…", "")], check=True)
@@ -355,11 +367,11 @@ def _speech(shots, workdir, voices):
     return out, speech
 
 def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI"), end_head=None, end_body=None,
-           voices=True, brand="NEXPACT"):
+           voices=True, brand="NEXPACT", voice_files=None, retro_voice=True):
     import os, tempfile
     scenes = scenes or {}; sfx = sfx or {}
     work = tempfile.mkdtemp()
-    SHOTS, SPEECH = _speech(shots, work, voices)
+    SHOTS, SPEECH = _speech(shots, work, voices, voice_files)
     DUR = sum(s[3] for s in SHOTS)
     starts = np.cumsum([0] + [s[3] for s in SHOTS])[:-1]
     NF = int(round(DUR * FPS))
@@ -444,10 +456,10 @@ def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI
                 x = env_x(int(0.5 * SR)); add(s + k * 0.45, 0.15 * np.sign(np.sin(2 * np.pi * f * x)) * np.exp(-x * 4))
         elif scene == "end":
             x = env_x(int(0.5 * SR)); add(s, 0.4 * np.sin(2 * np.pi * 990 * x) * np.exp(-x * 8) + 0.2 * np.sin(2 * np.pi * 1485 * x) * np.exp(-x * 10))
-    if voices:
+    if voices or voice_files:
         for k, clip in SPEECH.items():
             if np.abs(clip).max() > 0:
-                c2 = np.round(clip * 24) / 24
+                c2 = np.round(clip * 24) / 24 if (retro_voice and k not in (voice_files or {})) else clip
                 add(starts[k] + 0.12, 0.85 * c2 / np.abs(c2).max())
     fo = int(0.5 * SR); audio[-fo:] *= np.linspace(1, 0, fo)
     wav = f"{work}/audio.wav"
