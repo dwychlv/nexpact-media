@@ -33,4 +33,4 @@ if __name__ == "__main__":
             for ext in ("mp3", "wav"):
                 p = os.path.join(vdir, f"vo_{k}.{ext}")
                 if os.path.exists(p): vf[k] = p
-    render(SHOTS, pov=["POV: termiņus", "zina tikai Jānis"], out=sys.argv[1], voice_files=vf, voices=(not vf))
+    render(SHOTS, pov=["POV: termiņus", "zina tikai Jānis"], out=sys.argv[1], voice_files=vf, voices=True)
