@@ -15,7 +15,9 @@ def calendar(ctx, label):
     poly(ctx, [(95, 560), (415, 545), (425, 860), (105, 875)], hx("E8E6E0"))
     poly(ctx, [(95, 560), (415, 545), (417, 615), (97, 630)], hx("B23A2E"))
     ctx.select_font_face("Archivo Black"); ctx.set_font_size(74); ctx.set_source_rgb(*hx("1A1A1A"))
-    e = ctx.text_extents(label); ctx.move_to(260 - e[4] / 2, 790); ctx.show_text(label)
+    e = ctx.text_extents(label)
+    if e[4] > 250: ctx.set_font_size(74 * 250 / e[4]); e = ctx.text_extents(label)   # label stays inside the card
+    ctx.move_to(260 - e[4] / 2 - e[0], 760 + e[3] / 2); ctx.show_text(label)
 
 def extinguisher(ctx, t, info, mood="neutral", dust=0, web=0, clean=False):
     cx = 620
@@ -48,8 +50,10 @@ def extinguisher(ctx, t, info, mood="neutral", dust=0, web=0, clean=False):
             poly(ctx, oct_(ex, 1000 + bob, 32, 1.2), WHITE)
             poly(ctx, oct_(ex + 4, 1004 + bob, 15), hx("1A1A1A"))
             poly(ctx, oct_(ex + 9, 997 + bob, 5), WHITE)
-        tilt = {"happy": -10, "sad": 16, "cry": 18, "neutral": 0}[mood]
-        poly(ctx, [(ex - sgn * 40, 935 - tilt * 0), (ex + sgn * 38, 935 + (tilt if sgn > 0 else tilt)), (ex + sgn * 38, 950 + (tilt if sgn > 0 else tilt)), (ex - sgn * 40, 950)], hx("5A1612"))
+        # tilt lowers the OUTER end (sad); happy = lifted, level brows (a negative tilt would read as angry)
+        tilt = {"happy": 4, "sad": 16, "cry": 18, "neutral": 0}[mood]
+        by = 935 - (14 if mood == "happy" else 0)
+        poly(ctx, [(ex - sgn * 40, by), (ex + sgn * 38, by + tilt), (ex + sgn * 38, by + 15 + tilt), (ex - sgn * 40, by + 15)], hx("5A1612"))
     my = 1110 + bob
     if m > 0.08:
         h = 12 + 40 * m

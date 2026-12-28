@@ -43,3 +43,11 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
 4. Ģenerē ElevenLabs balsis (sk. "Balsis") uz `skiti/balsis/<fails bez .py>/`, tad `BALSIS=skiti/balsis/<fails bez .py> python3 skiti/stasti/<fails>.py reels/GGGG-MM-DD-skits-<nosaukums>.mp4`. Stāsta skriptā `__main__` daļu ņem no parauga (tā nolasa `BALSIS` mapi un padod `voice_files`).
 5. Pārbaude (arī skaņa: `ffmpeg -i fails.mp4 -af volumedetect -vn -f null -` - jābūt dzirdamam audio; balsis tikai ElevenLabs): izvelc kadrus ar `ffmpeg -ss T -i ... -frames:v 1`, apskati vismaz pirmo, vienu vidū un beigu kadru (garumzīmes, subtitri neaizsedz seju, viens oranžs akcents). `ffprobe`: 1080x1920, 30 fps, 30-45 s, ir audio. Vēlams < 8 MB.
 6. Vāks: pirmais kadrs kā PNG.
+
+## Varoņu zīmēšanas labojumi (2026-12-28)
+- Galvas pagrieziens (`turn`): galvaskauss un mati kustas KOPĀ (`turn*6`), sejas daļas tālāk (`turn*34`); gaismas/ēnas šķautne seko degunam; auss pagrieziena pusē sašaurinās. Matus nekad nebīda atsevišķi no galvas, citādi matu līnija noslīd.
+- Matu sānu galiem jāpieguļ galvas malai (x ±205), nevis jāizlec ārā.
+- Kolēģa austiņām divas austiņu kapsulas; loks beidzas uz tām, ne gaisā.
+- Inspektora ķiveres nags ir pietiekami augstu, lai uzacis (arī "worried") nekad nepazūd zem tā.
+- Kalendāra/etiķešu tekstu samazina, lai tas ietilpst kartītē (nekad nepārsniedz malu).
+- Aparāta "happy" uzacis ir paceltas un līdzenas; uz leju pret vidu slīpas uzacis nozīmē dusmas.
