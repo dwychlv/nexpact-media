@@ -29,18 +29,78 @@ def hx(s): s = s.lstrip("#"); return tuple(int(s[i:i+2], 16) / 255 for i in (0, 
 WHITE = hx("EDF0EF"); ORG = hx("E4551C")
 
 # ---------------- characters ----------------
-ERV = dict(style="erv", skin=hx("E9B89A"), skin_l=hx("F5CDB2"), skin_d=hx("CC957C"), skin_dd=hx("A8735E"),
-           hair=hx("6B4529"), hair_l=hx("8E6440"), hair_d=hx("45291A"), iris=hx("6F93AE"),
-           top=hx("1B1B1D"), top_l=hx("303034"), top_d=hx("0E0E10"), lip=hx("B5706A"))
-KOL = dict(style="kol", skin=hx("8C5A3C"), skin_l=hx("A26C4C"), skin_d=hx("704530"), skin_dd=hx("553321"),
-           hair=hx("221C19"), hair_l=hx("3E342E"), hair_d=hx("120F0D"), iris=hx("3A2A20"),
-           top=hx("2F8F83"), top_l=hx("41A99B"), top_d=hx("226860"), lip=hx("6E3A2E"))
-INS = dict(style="ins", skin=hx("D9A47F"), skin_l=hx("E8B994"), skin_d=hx("B98563"), skin_dd=hx("98694C"),
-           hair=hx("8A8A8A"), hair_l=hx("A0A0A0"), hair_d=hx("5E5E5E"), iris=hx("5A6E4A"),
-           top=hx("6B7075"), top_l=hx("80868B"), top_d=hx("50555A"), lip=hx("A86A5C"))
-JAN = dict(style="jan", skin=hx("F0C6A0"), skin_l=hx("F8D6B6"), skin_d=hx("D6A882"), skin_dd=hx("B88A66"),
-           hair=hx("D9B45A"), hair_l=hx("EBCB78"), hair_d=hx("B08E3E"), iris=hx("4A6A8A"),
-           top=hx("3FA7D6"), top_l=hx("62BCE3"), top_d=hx("2C86B0"), lip=hx("C07A6A"))
+# Katram varonim VIENA definīcija: krāsas + "face" (sejas forma un pazīmes) + matu stils + apģērbs.
+# Visās ainās varonis tiek zīmēts tikai no šīs definīcijas, tāpēc viņš izskatās vienādi katrā skitā.
+# Jaunu varoni pievieno šeit (CHARACTERS) un ieraksta skiti/VARONI.md.
+
+def _pal(skin, skin_l, skin_d, skin_dd, hair, hair_l, hair_d, iris, top, top_l, top_d, lip):
+    return dict(skin=hx(skin), skin_l=hx(skin_l), skin_d=hx(skin_d), skin_dd=hx(skin_dd), hair=hx(hair), hair_l=hx(hair_l),
+                hair_d=hx(hair_d), iris=hx(iris), top=hx(top), top_l=hx(top_l), top_d=hx(top_d), lip=hx(lip))
+
+FACE_DEFAULT = dict(
+    hw=1.0,        # galvas platums (x mērogs galvaskausam un matiem)
+    jaw=1.0,       # žokļa platums
+    chin=1.0,      # zoda platums
+    chin_y=0,      # zoda zemākais punkts (+ = garāka seja)
+    sw=1.0,        # plecu platums
+    nk=1.0,        # kakla platums
+    eye_dx=82, eye_w=30, eye_h=1.0, eye_y=0, lid=False,
+    brow_th=1.0, brow_y=0, brow_arch=0,
+    nose_len=0, nose_w=1.0,
+    mouth_w=1.0, mouth_y=0, lip_full=0,
+    ear=1.0,
+    beard=None,     # None / "chin" (gar žokli) / "full"
+    moustache=None, # None / "thin" / "thick"
+    glasses=None,   # None / "round" / "square"
+    freckles=False, wrinkles=False, cleft=False,
+)
+
+ERV = dict(style="erv", **_pal("E9B89A", "F5CDB2", "CC957C", "A8735E", "6B4529", "8E6440", "45291A", "6F93AE",
+                               "1B1B1D", "303034", "0E0E10", "B5706A"),
+           face=dict())   # apstiprinātais Ervīns (pēc foto) - noklusētā seja, nemainīt
+KOL = dict(style="kol", **_pal("8C5A3C", "A26C4C", "704530", "553321", "221C19", "3E342E", "120F0D", "3A2A20",
+                               "2F8F83", "41A99B", "226860", "6E3A2E"),
+           face=dict(hw=1.05, jaw=1.12, chin=1.28, chin_y=-8, sw=1.06, nk=1.12, eye_dx=80, eye_w=31, eye_h=1.18,
+                     brow_th=1.3, brow_y=2, nose_len=-8, nose_w=1.35, mouth_w=1.12, lip_full=7, ear=0.95, beard="chin"))
+INS = dict(style="ins", **_pal("D9A47F", "E8B994", "B98563", "98694C", "8A8A8A", "A0A0A0", "5E5E5E", "5A6E4A",
+                               "6B7075", "80868B", "50555A", "A86A5C"),
+           face=dict(hw=0.97, jaw=0.96, chin=0.88, chin_y=20, eye_dx=80, eye_w=26, eye_h=0.85, lid=True,
+                     brow_th=1.35, brow_y=4, nose_len=12, nose_w=1.1, mouth_w=0.92, mouth_y=6, ear=1.12,
+                     moustache="thick", wrinkles=True))
+JAN = dict(style="jan", **_pal("F0C6A0", "F8D6B6", "D6A882", "B88A66", "D9B45A", "EBCB78", "B08E3E", "4A6A8A",
+                               "3FA7D6", "62BCE3", "2C86B0", "C07A6A"),
+           face=dict(hw=1.03, jaw=1.16, chin=1.42, chin_y=-4, sw=1.08, nk=1.15, brow_th=0.85, brow_arch=6,
+                     nose_len=-6, nose_w=0.9, mouth_w=1.15, ear=0.95, cleft=True))
+# --- jaunie varoņi (katram skitam drīkst būt savs; ieraksti VARONI.md) ---
+KLIENTS = dict(style="klients", hair_style="slick", top_style="suit",
+               **_pal("E2AE8E", "EEC2A4", "C69273", "A3725A", "9A9590", "B5B0AA", "6E6A66", "5C6E80",
+                      "2B3A55", "3A4C6C", "1E2A3E", "B06E66"),
+               face=dict(hw=1.12, jaw=1.14, chin=1.18, chin_y=6, sw=1.04, nk=1.2, eye_dx=78, eye_w=26, eye_h=0.95,
+                         brow_th=1.1, nose_len=4, nose_w=1.25, mouth_w=0.95, ear=1.05, glasses="square"))
+GRAMATVEDE = dict(style="gramatvede", hair_style="bob", top_style="cardigan",
+                  **_pal("EFC2A6", "F8D4BE", "D3A487", "B4856B", "5A2E24", "7A4236", "3A1C16", "6A5A3C",
+                         "B89A3E", "CDB050", "957C2E", "B8545C"),
+                  face=dict(hw=0.95, jaw=0.9, chin=0.82, chin_y=-6, sw=0.88, nk=0.85, eye_dx=80, eye_w=29, eye_h=1.12,
+                            brow_th=0.7, brow_arch=8, nose_len=-10, nose_w=0.8, mouth_w=0.9, lip_full=6, ear=0.9,
+                            glasses="round"))
+JAUNAIS = dict(style="jaunais", hair_style="messy", top_style="sweater",
+               **_pal("F2C9AE", "FAD9C4", "D9AA8E", "BA8A70", "8C6A3E", "A8845A", "5E4626", "5C8A5A",
+                      "5B4A8C", "6E5DA3", "463870", "C47E74"),
+               face=dict(hw=0.94, jaw=0.92, chin=0.9, chin_y=4, sw=0.9, nk=0.88, eye_dx=80, eye_w=31, eye_h=1.25,
+                         brow_th=0.8, brow_arch=10, brow_y=-4, nose_len=-12, nose_w=0.85, mouth_w=0.95, ear=1.15,
+                         freckles=True))
+KAPTEINIS = dict(style="kapteinis", hair_style="captain", top_style="captain",
+                 **_pal("DDA684", "EAB998", "BF8866", "9C6A4E", "E6E6E2", "F4F4F0", "B8B8B4", "4F6A80",
+                        "1F2C46", "2C3C5C", "141D30", "A8645A"),
+                 face=dict(hw=1.04, jaw=1.08, chin=1.1, chin_y=10, sw=1.1, nk=1.1, eye_dx=82, eye_w=26, eye_h=0.9,
+                           lid=True, brow_th=1.4, nose_len=8, nose_w=1.2, ear=1.05, beard="full", moustache="thick",
+                           wrinkles=True))
+MEISTARS = dict(style="meistars", hair_style="bald", top_style="overalls",
+                **_pal("E0A988", "ECBD9E", "C38C6C", "A06E52", "BDB8B0", "D2CEC6", "8E8A84", "5A6470",
+                       "7A7F86", "8E949A", "5E6369", "A86A60"),
+                face=dict(hw=1.08, jaw=1.04, chin=1.0, chin_y=12, sw=1.02, eye_dx=80, eye_w=25, eye_h=0.85, lid=True,
+                          brow_th=1.5, brow_y=2, nose_len=14, nose_w=1.3, mouth_w=0.9, mouth_y=6, ear=1.2,
+                          moustache="thick", glasses="round", wrinkles=True))
 
 def poly(ctx, pts, col, ox=0, oy=0):
     ctx.move_to(ox + pts[0][0], oy + pts[0][1])
@@ -51,87 +111,54 @@ def mirror(pts): return [(-x, y) for x, y in pts]
 
 def oct_(cx, cy, r, sy=1.0): return [(cx + r * math.cos(a), cy + r * sy * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 9)[:-1]]
 
-def draw_char(ctx, c, ox, oy, s=1.0, mouth=0.0, expr="neutral", blink=False, look=0.0, tilt=0.0, turn=0.0, bob=0.0):
-    ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s)
-    P = lambda pts, col: poly(ctx, pts, col)
-    # neck
-    P([(-80, 180), (80, 180), (88, 340), (-88, 340)], c["skin_d"])
-    P([(-75, 240), (75, 240), (82, 292), (-82, 292)], c["skin_dd"])
-    # torso
+def _torso(P, c, f):
+    st = c.get("top_style", c["style"])
     torso = [(-430, 1150), (-390, 380), (-265, 318), (-98, 296), (-60, 322), (0, 332), (60, 322), (98, 296), (265, 318), (390, 380), (430, 1150)]
     P(torso, c["top"])
     P([(98, 296), (265, 318), (390, 380), (430, 1150), (210, 1150), (150, 390)], c["top_l"])
     P([(-390, 380), (-265, 318), (-200, 330), (-300, 1150), (-430, 1150)], c["top_d"])
-    if c["style"] == "erv":   # crew-neck band
+    if st == "erv":   # crew-neck band
         P([(-100, 292), (-60, 318), (0, 328), (60, 318), (100, 292), (106, 306), (62, 334), (0, 346), (-62, 334), (-106, 306)], c["top_l"])
-    elif c["style"] == "kol":  # hoodie strings + hood
+    elif st == "kol":  # hoodie strings + hood
         P([(-150, 300), (-98, 296), (-60, 322), (0, 332), (60, 322), (98, 296), (150, 300), (120, 360), (0, 380), (-120, 360)], c["top_d"])
         P([(-40, 360), (-30, 360), (-30, 470), (-40, 470)], WHITE); P([(30, 360), (40, 360), (40, 470), (30, 470)], WHITE)
-    elif c["style"] == "ins":  # hi-vis vest
+    elif st == "ins":  # hi-vis vest
         V = hx("D9E021"); Vd = hx("B5BB18"); R = hx("C9CED2")
         P([(-330, 360), (-150, 315), (-70, 330), (-150, 1150), (-380, 1150)], V)
         P([(330, 360), (150, 315), (70, 330), (150, 1150), (380, 1150)], Vd)
         P([(-370, 470), (-110, 470), (-100, 500), (-375, 500)], R); P([(370, 470), (110, 470), (100, 500), (375, 500)], R)
-    elif c["style"] == "jan":  # flower dots
-        for (dx, dy) in [(-250, 420), (-150, 520), (-300, 560), (180, 430), (280, 520), (120, 560), (-60, 450), (40, 540)]:
-            P(oct_(dx, dy, 18), WHITE)
-    ctx.save(); ctx.translate(0, bob); ctx.translate(0, 230); ctx.rotate(tilt); ctx.translate(0, -230)
-    turn = max(-1.0, min(1.0, turn))
-    hs = turn * 6      # skull + hair shift together, so the hairline always sits on the head
-    fs = turn * 34     # eyes, nose and mouth move further (3/4 view)
-    ctx.save(); ctx.translate(hs, 0)
-    # ears: the ear on the side the face turns towards narrows and tucks behind the head
-    wl = 1 - max(0.0, -turn) * 0.85; wr = 1 - max(0.0, turn) * 0.85
-    P([(-202, -40), (-202 - 44 * wl, -62), (-202 - 50 * wl, 38), (-200, 70)], c["skin_d"])
-    P([(202, -40), (202 + 44 * wr, -62), (202 + 50 * wr, 38), (200, 70)], c["skin"])
-    P([(-204, -24), (-204 - 26 * wl, -36), (-204 - 30 * wl, 24), (-203, 40)], c["skin_dd"])
-    P([(204, -24), (204 + 26 * wr, -36), (204 + 30 * wr, 24), (203, 40)], c["skin_d"])
-    # head: the light/shadow ridge follows the nose
-    jaw = 1.08 if c["style"] == "kol" else 1.0
-    head = [(-150, -235), (150, -235), (200, -120), (208, 10), (175 * jaw, 150), (75 * jaw, 245), (-75 * jaw, 245), (-175 * jaw, 150), (-208, 10), (-200, -120)]
-    P(head, c["skin"])
-    r = fs - hs
-    P([(r, -235), (150, -235), (200, -120), (208, 10), (175 * jaw, 150), (75 * jaw, 245), (r * 0.5, 245)], c["skin_l"])
-    P([(-208, 10), (-175 * jaw, 150), (-75 * jaw, 245), (-40 + r * 0.5, 245), (-110 + r, 140), (-150 + r * 0.7, 30)], c["skin_d"])
-    P([(208, 10), (175 * jaw, 150), (75 * jaw, 245), (110 + r, 150), (160 + r * 0.5, 40)], c["skin"])
-    ctx.restore(); ctx.save(); ctx.translate(fs, 0)
-    P([(-130, -50), (-30, -55), (-35, 5), (-125, 5)], c["skin_d"])
-    P([(30, -55), (130, -50), (125, 5), (35, 5)], c["skin"])
-    # nose
-    P([(-12, -30), (12, -30), (22, 72), (-22, 72)], c["skin_l"])
-    P([(-12, -30), (-22, 72), (-46, 86), (-30, 40)], c["skin_d"])
-    P([(-42, 86), (42, 86), (26, 102), (-26, 102)], c["skin_dd"])
-    # eyes
-    look = max(-1.0, min(1.0, look))
-    for sgn in (-1, 1):
-        ex = sgn * 82
-        if blink:
-            P([(ex - 32, -30), (ex + 32, -30), (ex + 30, -24), (ex - 30, -24)], c["hair_d"])
-        else:
-            P([(ex - 30, -30), (ex - 16, -43), (ex + 16, -43), (ex + 30, -30), (ex + 16, -19), (ex - 16, -19)], hx("F2F2F0"))
-            P(oct_(ex + look * 12, -31, 11.5), c["iris"])
-            P(oct_(ex + look * 12, -31, 5), hx("111111"))
-            P([(ex - 33, -31), (ex - 17, -47), (ex + 17, -47), (ex + 33, -31), (ex + 17, -42), (ex - 17, -42)], hx("2A1A12"))
-    # brows
-    btilt = {"neutral": 0, "angry": 14, "worried": -12, "smug": -4}.get(expr, 0)
-    for sgn in (-1, 1):
-        inner = sgn * 38; outer = sgn * 130
-        P([(outer, -70), (inner, -82 + btilt), (inner, -66 + btilt), (outer, -56)], c["hair_d"])
-    # mouth
-    if mouth > 0.08:
-        h = 10 + 36 * mouth
-        P([(-48, 140), (48, 140), (38, 140 + h), (-38, 140 + h)], hx("3A1515"))
-        P([(-42, 141), (42, 141), (40, 152), (-40, 152)], hx("F0F0EE"))
-    elif expr == "shock":
-        P(oct_(0, 165, 24, 1.2), hx("3A1515"))
-    elif expr == "smug":
-        P([(-55, 152), (0, 156), (60, 138), (64, 130), (0, 146), (-58, 145)], c["lip"])
-    else:
-        P([(-55, 150), (0, 157), (55, 146), (60, 140), (0, 149), (-58, 144)], c["lip"])
-        P([(-18, 166), (18, 166), (12, 171), (-12, 171)], c["skin_d"])
-    ctx.restore(); ctx.save(); ctx.translate(hs, 0)
-    # hair / headwear
-    st = c["style"]
+    elif st == "jan":  # Hawaiian shirt: open collar + flowers
+        P([(-100, 296), (0, 420), (100, 296), (60, 296), (0, 380), (-60, 296)], c["skin_d"])
+        P([(-110, 296), (-20, 430), (-60, 470), (-170, 320)], c["top_l"]); P([(110, 296), (20, 430), (60, 470), (170, 320)], c["top_d"])
+        for (dx, dy) in [(-250, 420), (-150, 540), (-300, 580), (180, 440), (280, 540), (120, 600), (-60, 640), (40, 560)]:
+            P(oct_(dx, dy, 20), WHITE); P(oct_(dx, dy, 7), hx("F2D04A"))
+    elif st == "suit":  # jacket, white shirt, dark-red tie
+        P([(-98, 296), (0, 520), (98, 296), (60, 300), (0, 360), (-60, 300)], hx("F0F0EE"))
+        P([(-14, 330), (14, 330), (24, 360), (0, 520), (-24, 360)], hx("7A1F2B"))
+        P([(-98, 296), (-150, 330), (-40, 640), (0, 520)], c["top_d"]); P([(98, 296), (150, 330), (40, 640), (0, 520)], c["top_l"])
+    elif st == "cardigan":  # blouse + open cardigan
+        P([(-110, 296), (-40, 1150), (40, 1150), (110, 296), (60, 300), (0, 340), (-60, 300)], hx("EEEAE2"))
+        for by in (480, 620, 760): P(oct_(-58, by, 9), c["top_d"])
+    elif st == "captain":  # navy jacket, white collar, gold buttons
+        P([(-98, 296), (0, 400), (98, 296), (60, 300), (0, 350), (-60, 300)], hx("F0F0EE"))
+        for by in (500, 640, 780):
+            P(oct_(-70, by, 14), hx("D4AF37")); P(oct_(70, by, 14), hx("D4AF37"))
+        P([(-390, 380), (-300, 360), (-290, 390), (-385, 410)], hx("D4AF37")); P([(390, 380), (300, 360), (290, 390), (385, 410)], hx("D4AF37"))
+    elif st == "overalls":  # grey shirt + blue overall bib with straps
+        B = hx("2F5D8A"); Bd = hx("244A6E")
+        P([(-170, 330), (-120, 330), (-140, 640), (-190, 640)], B); P([(170, 330), (120, 330), (140, 640), (190, 640)], Bd)
+        P([(-220, 640), (220, 640), (240, 1150), (-240, 1150)], B)
+        P(oct_(-165, 640, 12), hx("C9CED2")); P(oct_(165, 640, 12), hx("C9CED2"))
+        P([(-70, 720), (70, 720), (70, 820), (-70, 820)], Bd)
+    elif st == "sweater":  # sweater with shirt collar
+        P([(-100, 292), (-30, 360), (0, 330), (30, 360), (100, 292), (60, 296), (0, 322), (-60, 296)], WHITE)
+
+def _hair_back(P, c):
+    if c.get("hair_style", c["style"]) == "bob":
+        P([(-232, -200), (-262, 120), (-250, 300), (-150, 330), (150, 330), (250, 300), (262, 120), (232, -200)], c["hair_d"])
+
+def _hair(ctx, P, c):
+    st = c.get("hair_style", c["style"])
     if st == "erv":
         P([(-205, -48), (-206, -160), (-172, -250), (-92, -300), (0, -320), (100, -314), (176, -262), (210, -170), (205, -48),
            (192, -112), (150, -166), (60, -192), (-30, -190), (-120, -172), (-182, -122)], c["hair"])
@@ -152,6 +179,7 @@ def draw_char(ctx, c, ox, oy, s=1.0, mouth=0.0, expr="neutral", blink=False, loo
         P(oct_(92, 176, 14), hx("2A2E32"))
     elif st == "ins":
         Hm = WHITE; Hd = hx("C4C9CC")
+        P([(-206, -40), (-210, -126), (-186, -126), (-188, -50)], c["hair"]); P([(206, -40), (210, -126), (186, -126), (188, -50)], c["hair"])
         P([(-238, -126), (-222, -240), (-140, -322), (0, -346), (140, -322), (222, -240), (238, -126)], Hm)
         P([(-238, -126), (-222, -240), (-140, -322), (0, -346), (0, -126)], Hd)
         P([(-268, -138), (268, -138), (262, -110), (-262, -110)], hx("B0B6BA"))
@@ -159,10 +187,152 @@ def draw_char(ctx, c, ox, oy, s=1.0, mouth=0.0, expr="neutral", blink=False, loo
     elif st == "jan":
         P([(-205, -48), (-204, -190), (-130, -290), (0, -320), (130, -295), (206, -200), (205, -48), (150, -170), (60, -150), (-40, -175), (-140, -150)], c["hair"])
         P([(-60, -300), (60, -318), (20, -250)], c["hair_l"])
-        # sunglasses over eyes
+    elif st == "slick":   # grey, combed back, side part
+        P([(-205, -60), (-210, -170), (-160, -262), (-60, -300), (60, -300), (160, -262), (210, -170), (205, -60),
+           (190, -140), (140, -205), (40, -222), (-70, -226), (-150, -200), (-190, -140)], c["hair"])
+        P([(-70, -226), (-60, -300), (-40, -298), (-50, -226)], c["hair_d"])
+        P([(-30, -290), (120, -270), (150, -230), (20, -250)], c["hair_l"])
+    elif st == "bob":     # fringe + sides (back part in _hair_back)
+        P([(-218, 40), (-226, -170), (-160, -270), (-40, -310), (90, -304), (180, -258), (226, -170), (218, 40),
+           (196, -60), (176, -150), (60, -160), (-40, -140), (-150, -120), (-196, -60)], c["hair"])
+        P([(-40, -300), (90, -296), (150, -250), (20, -270)], c["hair_l"])
+    elif st == "messy":   # messy young tufts
+        P([(-205, -60), (-212, -170), (-170, -262), (-80, -304), (20, -316), (120, -300), (186, -250), (212, -160), (205, -60),
+           (180, -120), (150, -170), (110, -150), (60, -180), (0, -150), (-60, -180), (-110, -150), (-160, -170), (-185, -120)], c["hair"])
+        for pts in ([(-150, -270), (-120, -350), (-80, -296)], [(-40, -305), (0, -372), (30, -312)], [(60, -310), (130, -360), (120, -296)],
+                    [(140, -290), (220, -300), (186, -250)]):
+            P(pts, c["hair"])
+        P([(-40, -305), (0, -372), (10, -300)], c["hair_l"]); P([(60, -310), (130, -360), (100, -300)], c["hair_l"])
+    elif st == "captain":  # white hair at sides + captain cap
+        P([(-206, -30), (-212, -130), (-180, -130), (-186, -30)], c["hair"]); P([(206, -30), (212, -130), (180, -130), (186, -30)], c["hair"])
+        N = hx("1F2C46")
+        P([(-246, -150), (-236, -250), (-120, -330), (0, -346), (120, -330), (236, -250), (246, -150)], WHITE)
+        P([(-246, -150), (246, -150), (240, -110), (-240, -110)], N)
+        P([(-200, -116), (200, -116), (170, -76), (-170, -76)], hx("101826"))
+        P([(-60, -200), (60, -200), (50, -160), (-50, -160)], hx("D4AF37"))
+    elif st == "bald":    # bald top, grey ring above the ears
+        P([(-208, -20), (-212, -150), (-180, -200), (-170, -130), (-186, -20)], c["hair"])
+        P([(208, -20), (212, -150), (180, -200), (170, -130), (186, -20)], c["hair"])
+        P([(-60, -226), (40, -232), (20, -214), (-50, -210)], c["skin_l"])
+
+def draw_char(ctx, c, ox, oy, s=1.0, mouth=0.0, expr="neutral", blink=False, look=0.0, tilt=0.0, turn=0.0, bob=0.0):
+    f = {**FACE_DEFAULT, **c.get("face", {})}
+    ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s)
+    P = lambda pts, col: poly(ctx, pts, col)
+    turn = max(-1.0, min(1.0, turn)); hs = turn * 6; hw = f["hw"]
+    # long hair behind the neck and shoulders (same transform as the head)
+    ctx.save(); ctx.translate(0, bob); ctx.translate(0, 230); ctx.rotate(tilt); ctx.translate(0, -230)
+    ctx.translate(hs, 0); ctx.scale(hw, 1); _hair_back(P, c); ctx.restore()
+    # neck + torso
+    nk = f["nk"]
+    P([(-80 * nk, 180), (80 * nk, 180), (88 * nk, 340), (-88 * nk, 340)], c["skin_d"])
+    P([(-75 * nk, 240), (75 * nk, 240), (82 * nk, 292), (-82 * nk, 292)], c["skin_dd"])
+    ctx.save(); ctx.scale(f["sw"], 1); _torso(P, c, f); ctx.restore()
+    # head (tilts around the neck)
+    ctx.save(); ctx.translate(0, bob); ctx.translate(0, 230); ctx.rotate(tilt); ctx.translate(0, -230)
+    # hs: skull + hair shift together, so the hairline always sits on the head
+    fs = turn * 34     # eyes, nose and mouth move further (3/4 view)
+    jw = 175 * f["jaw"]; cw = 75 * f["chin"]; cy = 245 + f["chin_y"]
+    ctx.save(); ctx.translate(hs, 0); ctx.scale(hw, 1)
+    # ears: the ear on the side the face turns towards narrows and tucks behind the head
+    e = f["ear"]; wl = (1 - max(0.0, -turn) * 0.85) * e; wr = (1 - max(0.0, turn) * 0.85) * e
+    P([(-202, -40 * e), (-202 - 44 * wl, -62 * e), (-202 - 50 * wl, 38 * e), (-200, 70 * e)], c["skin_d"])
+    P([(202, -40 * e), (202 + 44 * wr, -62 * e), (202 + 50 * wr, 38 * e), (200, 70 * e)], c["skin"])
+    P([(-204, -24 * e), (-204 - 26 * wl, -36 * e), (-204 - 30 * wl, 24 * e), (-203, 40 * e)], c["skin_dd"])
+    P([(204, -24 * e), (204 + 26 * wr, -36 * e), (204 + 30 * wr, 24 * e), (203, 40 * e)], c["skin_d"])
+    # head: the light/shadow ridge follows the nose
+    head = [(-150, -235), (150, -235), (200, -120), (208, 10), (jw, 150), (cw, cy), (-cw, cy), (-jw, 150), (-208, 10), (-200, -120)]
+    P(head, c["skin"])
+    r = (fs - hs) / hw
+    P([(r, -235), (150, -235), (200, -120), (208, 10), (jw, 150), (cw, cy), (r * 0.5, cy)], c["skin_l"])
+    P([(-208, 10), (-jw, 150), (-cw, cy), (-cw * 0.53 + r * 0.5, cy), (-110 + r, 140), (-150 + r * 0.7, 30)], c["skin_d"])
+    P([(208, 10), (jw, 150), (cw, cy), (110 + r, 150), (160 + r * 0.5, 40)], c["skin"])
+    if f["cleft"]: P([(-4 + r * 0.5, cy - 30), (4 + r * 0.5, cy - 30), (5 + r * 0.5, cy - 6), (-5 + r * 0.5, cy - 6)], c["skin_d"])
+    if f["beard"] == "chin":
+        P([(-206, 30), (-jw, 150), (-cw, cy), (cw, cy), (jw, 150), (206, 30), (190, 40), (jw - 24, 150), (cw - 14, cy - 26),
+           (-cw + 14, cy - 26), (-jw + 24, 150), (-190, 40)], c["hair"])
+    elif f["beard"] == "full":
+        P([(-206, 10), (-jw, 150), (-cw, cy + 34), (cw, cy + 34), (jw, 150), (206, 10), (160, 60), (90, 118), (-90, 118), (-160, 60)], c["hair"])
+        P([(-60, cy - 10), (60, cy - 10), (cw - 10, cy + 30), (-cw + 10, cy + 30)], c["hair_l"])
+    ctx.restore(); ctx.save(); ctx.translate(fs, 0)
+    # eye sockets
+    dx, ew, eh, ey = f["eye_dx"], f["eye_w"], f["eye_h"], -31 + f["eye_y"]
+    P([(-dx - 48, ey - 19), (-dx + 52, ey - 24), (-dx + 47, ey + 36), (-dx - 43, ey + 36)], c["skin_d"])
+    P([(dx - 52, ey - 24), (dx + 48, ey - 19), (dx + 43, ey + 36), (dx - 47, ey + 36)], c["skin"])
+    # nose
+    nl = 72 + f["nose_len"]; nw = f["nose_w"]
+    P([(-12 * nw, -30), (12 * nw, -30), (22 * nw, nl), (-22 * nw, nl)], c["skin_l"])
+    P([(-12 * nw, -30), (-22 * nw, nl), (-46 * nw, nl + 14), (-30 * nw, nl - 32)], c["skin_d"])
+    P([(-42 * nw, nl + 14), (42 * nw, nl + 14), (26 * nw, nl + 30), (-26 * nw, nl + 30)], c["skin_dd"])
+    # eyes
+    look = max(-1.0, min(1.0, look))
+    ir = 11.5 * min(1.15, eh ** 0.5)
+    for sgn in (-1, 1):
+        ex = sgn * dx
+        if blink:
+            P([(ex - ew - 2, ey + 1), (ex + ew + 2, ey + 1), (ex + ew, ey + 7), (ex - ew, ey + 7)], c["hair_d"])
+        else:
+            P([(ex - ew, ey + 1), (ex - ew * 0.53, ey - 12 * eh), (ex + ew * 0.53, ey - 12 * eh), (ex + ew, ey + 1),
+               (ex + ew * 0.53, ey + 12 * eh), (ex - ew * 0.53, ey + 12 * eh)], hx("F2F2F0"))
+            P(oct_(ex + look * 12 * ew / 30, ey, ir), c["iris"])
+            P(oct_(ex + look * 12 * ew / 30, ey, ir * 0.44), hx("111111"))
+            if f["lid"]:
+                P([(ex - ew - 2, ey), (ex - ew * 0.55, ey - 13 * eh - 2), (ex + ew * 0.55, ey - 13 * eh - 2), (ex + ew + 2, ey),
+                   (ex + ew * 0.55, ey - 5 * eh), (ex - ew * 0.55, ey - 5 * eh)], c["skin_d"])
+            P([(ex - ew - 3, ey), (ex - ew * 0.57, ey - 16 * eh), (ex + ew * 0.57, ey - 16 * eh), (ex + ew + 3, ey),
+               (ex + ew * 0.57, ey - 11 * eh), (ex - ew * 0.57, ey - 11 * eh)], hx("2A1A12"))
+        if f["wrinkles"]:
+            for k in (-1, 1):
+                P([(ex + sgn * (ew + 6), ey + k * 3), (ex + sgn * (ew + 26), ey + k * 12), (ex + sgn * (ew + 26), ey + k * 12 + 4),
+                   (ex + sgn * (ew + 6), ey + k * 3 + 4)], c["skin_dd"])
+    # brows
+    btilt = {"neutral": 0, "angry": 14, "worried": -12, "smug": -4}.get(expr, 0)
+    th = 16 * f["brow_th"]; by = f["brow_y"]; ar = f["brow_arch"]
+    for sgn in (-1, 1):
+        inner = sgn * (dx - 44); outer = sgn * (dx + 48); mid = sgn * (dx + 2)
+        y_in = -82 + by + btilt; y_out = -70 + by; y_mid = (y_in + y_out) / 2 - ar
+        P([(outer, y_out), (mid, y_mid), (inner, y_in), (inner, y_in + th), (mid, y_mid + th), (outer, y_out + th * 0.85)], c["hair_d"])
+    if f["freckles"]:
+        for (fx, fy) in [(-120, 40), (-96, 56), (-140, 62), (-78, 34), (120, 40), (96, 56), (140, 62), (78, 34), (-30, 20), (30, 22)]:
+            P(oct_(fx, fy, 5), c["skin_dd"])
+    if f["wrinkles"]:
+        P([(-48 * nw, nl + 10), (-44 * nw, nl + 14), (-62 * f["mouth_w"], 150 + f["mouth_y"]), (-68 * f["mouth_w"], 148 + f["mouth_y"])], c["skin_dd"])
+        P([(48 * nw, nl + 10), (44 * nw, nl + 14), (62 * f["mouth_w"], 150 + f["mouth_y"]), (68 * f["mouth_w"], 148 + f["mouth_y"])], c["skin_dd"])
+    # moustache (under the nose, over the lip)
+    my = f["mouth_y"]; mw = f["mouth_w"]
+    if f["moustache"] == "thick":
+        P([(-66 * mw, 136 + my), (-50, nl + 34), (0, nl + 30), (50, nl + 34), (66 * mw, 136 + my), (30, 130 + my), (0, 134 + my), (-30, 130 + my)], c["hair"])
+    elif f["moustache"] == "thin":
+        P([(-52 * mw, 132 + my), (0, nl + 34), (52 * mw, 132 + my), (0, 126 + my)], c["hair"])
+    # mouth
+    lf = f["lip_full"]
+    if mouth > 0.08:
+        h = 10 + 36 * mouth
+        P([(-48 * mw, 140 + my), (48 * mw, 140 + my), (38 * mw, 140 + my + h), (-38 * mw, 140 + my + h)], hx("3A1515"))
+        P([(-42 * mw, 141 + my), (42 * mw, 141 + my), (40 * mw, 152 + my), (-40 * mw, 152 + my)], hx("F0F0EE"))
+    elif expr == "shock":
+        P(oct_(0, 165 + my, 24, 1.2), hx("3A1515"))
+    elif expr == "smug":
+        P([(-55 * mw, 152 + my), (0, 156 + my + lf), (60 * mw, 138 + my), (64 * mw, 130 + my), (0, 146 + my), (-58 * mw, 145 + my)], c["lip"])
+    else:
+        P([(-55 * mw, 150 + my), (0, 157 + my + lf), (55 * mw, 146 + my), (60 * mw, 140 + my), (0, 149 + my), (-58 * mw, 144 + my)], c["lip"])
+        P([(-18 * mw, 166 + my + lf), (18 * mw, 166 + my + lf), (12 * mw, 171 + my + lf), (-12 * mw, 171 + my + lf)], c["skin_d"])
+    # glasses / sunglasses
+    if c["style"] == "jan":
         for sgn in (-1, 1):
             P([(sgn * 30, -55), (sgn * 135, -55), (sgn * 125, 0), (sgn * 40, 0)], hx("101010"))
         P([(-30, -45), (30, -45), (30, -35), (-30, -35)], hx("101010"))
+    elif f["glasses"]:
+        ctx.set_source_rgb(*hx("2A2A2E")); ctx.set_line_width(7)
+        for sgn in (-1, 1):
+            ex = sgn * dx
+            if f["glasses"] == "round":
+                ctx.save(); ctx.translate(ex, ey + 2); ctx.scale(1, 0.82); ctx.arc(0, 0, ew + 14, 0, 2 * math.pi); ctx.restore(); ctx.stroke()
+            else:
+                ctx.rectangle(ex - ew - 14, ey - 20, 2 * ew + 28, 42); ctx.stroke()
+        ctx.move_to(-dx + ew + 14, ey - 4); ctx.line_to(dx - ew - 14, ey - 4); ctx.stroke()
+    ctx.restore(); ctx.save(); ctx.translate(hs, 0); ctx.scale(hw, 1)
+    _hair(ctx, P, c)
     ctx.restore(); ctx.restore()
     ctx.restore()
 
@@ -190,6 +360,31 @@ def bg_door(ctx):
     poly(ctx, [(0, 0), (W, 0), (W, H), (0, H)], hx("2A2D31"))
     poly(ctx, [(170, 260), (910, 260), (910, H), (170, H)], hx("CFC6B0"))
     poly(ctx, [(170, 260), (210, 260), (210, H), (170, H)], hx("4A3324")); poly(ctx, [(870, 260), (910, 260), (910, H), (870, H)], hx("4A3324"))
+
+def bg_shelves(ctx):      # arhīvs / grāmatvedība: plaukti ar mapēm
+    poly(ctx, [(0, 0), (W, 0), (W, H), (0, H)], hx("2E2A26"))
+    for k in range(4):
+        y = 300 + k * 300
+        poly(ctx, [(40, y + 230), (1040, y + 230), (1040, y + 250), (40, y + 250)], hx("6E5238"))
+        for i in range(14):
+            x = 60 + i * 70; col = (hx("3E5C7A"), hx("5A6E4A"), hx("7A6A52"), hx("4A4A56"))[(i + k) % 4]
+            poly(ctx, [(x, y + 60 + (i * 7 + k * 13) % 40), (x + 56, y + 60 + (i * 7 + k * 13) % 40), (x + 56, y + 230), (x, y + 230)], col)
+
+def bg_deck(ctx):        # kuģa klājs: debesis, jūra, margas
+    poly(ctx, [(0, 0), (W, 0), (W, 900), (0, 900)], hx("7FA8C4"))
+    poly(ctx, [(0, 900), (W, 900), (W, 1250), (0, 1250)], hx("2E5E80"))
+    poly(ctx, [(0, 900), (W, 900), (W, 930), (0, 930)], hx("4A7EA0"))
+    poly(ctx, [(0, 1250), (W, 1250), (W, H), (0, H)], hx("8A6E50"))
+    poly(ctx, [(0, 1000), (W, 1000), (W, 1024), (0, 1024)], WHITE)
+    for x in range(30, W, 150): poly(ctx, [(x, 1000), (x + 16, 1000), (x + 16, 1250), (x, 1250)], WHITE)
+
+def bg_workshop(ctx):    # darbnīca: perforēts dēlis ar instrumentiem
+    poly(ctx, [(0, 0), (W, 0), (W, H), (0, H)], hx("3A3A36"))
+    poly(ctx, [(40, 260), (1040, 260), (1040, 1100), (40, 1100)], hx("A8895E"))
+    for y in range(300, 1080, 60):
+        for x in range(80, 1020, 60): poly(ctx, [(x, y), (x + 8, y), (x + 8, y + 8), (x, y + 8)], hx("7E6440"))
+    poly(ctx, [(120, 380), (150, 380), (150, 640), (120, 640)], hx("6B7075")); poly(ctx, [(95, 360), (175, 360), (175, 400), (95, 400)], hx("50555A"))
+    poly(ctx, oct_(900, 520, 70), hx("6B7075")); poly(ctx, oct_(900, 520, 40), hx("A8895E"))
 
 def desk(ctx, y=1090):
     poly(ctx, [(0, y), (W, y), (W, y + 40), (0, y + 40)], hx("B08A62"))
@@ -340,6 +535,13 @@ VOICES = {"A": ("lv+m3", 48, 158), "B": ("lv+m1", 28, 148), "C": ("lv+m7", 62, 1
           "D": ("lv+m4", 38, 152), "E": ("lv+f3", 66, 155)}
 CHAR_BY_SPK = {"A": ERV, "B": KOL, "C": INS}
 BG_BY_SPK = {"A": bg_wood, "B": bg_office, "C": bg_door}
+# Varoņu reģistrs: kadra aina = varoņa vārds (piem. ("KLIENTS", "KLIENTS", "Tas arī viss?", 1.6, "worried")).
+# (definīcija, fons, pagrieziena sākuma leņķis). Katrs varonis VIENMĒR ar savu fonu un definīciju.
+CHARACTERS = {
+    "ERVINS": (ERV, bg_wood, 0.35), "KOLEGIS": (KOL, bg_office, -0.35), "INSPEKTORS": (INS, bg_door, 0.0),
+    "JANIS": (JAN, bg_wood, 0.2), "KLIENTS": (KLIENTS, bg_office, 0.3), "GRAMATVEDE": (GRAMATVEDE, bg_shelves, -0.3),
+    "JAUNAIS": (JAUNAIS, bg_office, 0.3), "KAPTEINIS": (KAPTEINIS, bg_deck, -0.25), "MEISTARS": (MEISTARS, bg_workshop, 0.25),
+}
 
 def _load_audio(path):
     """Ielādē jebkuru audio failu (mp3/wav) kā mono 44,1 kHz float masīvu (caur ffmpeg)."""
@@ -432,6 +634,12 @@ def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI
             draw_char(ctx, KOL, 770, 880, 0.62, 0, expr or "shock", False, look=tb, turn=tb)
             desk(ctx, 1150)
         elif scene in scenes: scenes[scene](ctx, t, rel, dict(text=text, dur=dur, expr=expr, opts=opts, mouth=m, idle=idle, bob=bob))
+        elif scene in CHARACTERS:
+            ch, bgf, t0 = CHARACTERS[scene]; turn = t0
+            if "turn" in opts: a, b_, sec = opts["turn"]; turn = lerp_e(a, b_, rel / sec)
+            if opts.get("look_cam"): turn = lerp_e(t0, 0.0, rel / 0.5)
+            bgf(ctx)
+            draw_char(ctx, ch, 540, 975, 1.18, m, expr or "neutral", is_blink(t, (sum(map(ord, scene)) % 100) / 100), look=turn, tilt=idle, turn=turn, bob=bob)
         elif scene == "chair": scene_chair(ctx, t, rel)
         elif scene == "phone": scene_phone(ctx, t, rel)
         elif scene == "postcard": scene_postcard(ctx, t, rel)

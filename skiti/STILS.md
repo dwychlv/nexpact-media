@@ -9,7 +9,8 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
   - **B = Kolēģis**: tumšāka āda, īsi cirtaini mati, austiņas ar mikrofonu, zaļgana hūdija. Fons: birojs ar logiem.
   - **C = Inspektors / tehniķis**: balta ķivere, atstarojošā veste, planšete. Fons: durvis.
   - **Jānis**: blonds, saulesbrilles, havajiešu krekls. Gandrīz nekad nav birojā (pludmalē, uz pastkartes).
-  - Jauni tēli (klients, aparāts ar sejiņu u.c.) drīkst rasties, bet tajā pašā stilā (`draw_char` + jauna krāsu vārdnīca).
+  - **Visi varoņi, viņu sejas, foni un balsis ir `skiti/VARONI.md` (reģistrs) un `dzinejs.py` `CHARACTERS`.** Katram varonim sava seja (galvas forma, acis, uzacis, deguns, mute, pazīmes), ne pārkrāsojums.
+  - **Katrā skitā ir viens savs varonis** papildus Ervīnam/Kolēģim/Inspektoram (Klients, Grāmatvede, Jaunais, Kapteinis, Meistars, Jānis vai jauns, ierakstīts VARONI.md). Varoņa izskatu un balsi starp skitiem nemaina.
 - **Kompozīcija:** varonis lielā tuvplānā (`draw_char(..., 540, 975, 1.18)`), ķermenis sniedzas līdz ekrāna apakšai. POV teksts augšā (y 345-441), subtitri uz krūtīm zem zoda (sākot no y 1360, aug uz leju).
 - **Kustības:** ātri griezieni (1,2-2,5 s kadrs), galvas pagriezieni (opts `turn`, `look_cam`), noliekšanās un kustība runājot, kamera rokās (neliela šūpošanās), "stare" tuvinājums kā reakcija, rakstīšana pie klaviatūras.
 - **Krāsas:** NexPact oranžs #E4551C tikai VIENAM akcentam kadrā (atslēgas vārds subtitros, piem. "Jānis", vai viena detaļa kā līmlapiņa). Teksts #EDF0EF ar melnu kontūru.
@@ -21,7 +22,7 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
 - **Subtitri** = replikas. Īsas (līdz ~25 rakstzīmēm), lai ietilpst 1-2 rindās; Inter Bold 80 px.
 - **Balsis: TIKAI ElevenLabs (Ervīna rīkojums 2026-12-27). NEKAD espeak robotbalss un nekad jauktas balsis.**
   - Modelis `eleven_v4`, `generations_count` 1, viens ElevenLabs "flow" katram skitam (`creative_create_flow`).
-  - Balsis: A = Ervīns -> **Chris** `iP95p4xoKVk53GoZ742B`; B = Kolēģis -> **Roger** `CwhRBWXzGAHq8TQ4Fs17`; C = Inspektors/tehniķis -> **Callum** `N2lVS1w4EtoT3dr4eOWO`; tālrunis/sieviete -> **Marta** (latviešu) `OJnzRL2uKAiSCLcAg9fP`; aparāts/smieklīgs tēls -> **Will** `bIHbv24MWmeRgasZH58o` ar `[high voice]`.
+  - Balsis (pilns saraksts ar jaunajiem varoņiem: `skiti/VARONI.md`): A = Ervīns -> **Chris** `iP95p4xoKVk53GoZ742B`; B = Kolēģis -> **Roger** `CwhRBWXzGAHq8TQ4Fs17`; C = Inspektors/tehniķis -> **Callum** `N2lVS1w4EtoT3dr4eOWO`; tālrunis/sieviete -> **Marta** (latviešu) `OJnzRL2uKAiSCLcAg9fP`; aparāts/smieklīgs tēls -> **Will** `bIHbv24MWmeRgasZH58o` ar `[high voice]`.
   - Emociju birkas kvadrātiekavās replikas sākumā (`[annoyed]`, `[whispers]`, `[sighs]`, `[excited]`, `[crying]`...). Subtitros birkas NERAKSTA.
   - **Bezmaksas plāns ļauj tikai VIENU ģenerēšanu vienlaikus.** Sūti replikas pa vienai: `creative_generate_speech` -> `creative_get_flow_run_status` līdz completed -> lejupielādē `download_url` ar curl uz `skiti/balsis/<stāsts>/vo_<kadra nr>.mp3` -> nākamā. Ja atbild "busy", pagaidi ~60 s (`sleep 60`) un mēģini to pašu repliku vēlreiz; kopā ne vairāk kā ~12 mēģinājumi skitam.
   - Renderē ar `BALSIS=skiti/balsis/<stāsts>`. Dzinējs pats apstājas ar kļūdu, ja kādai replikai trūkst balss.

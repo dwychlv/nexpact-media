@@ -6,7 +6,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dzinejs as D, cairocffi as cairo
 out = sys.argv[1]
-chars = [("ERV", D.ERV, D.bg_wood), ("KOL", D.KOL, D.bg_office), ("INS", D.INS, D.bg_door), ("JAN", D.JAN, D.bg_wood)]
+chars = [(n, ch, bg) for n, (ch, bg, _) in D.CHARACTERS.items()]   # visi reģistrētie varoņi
 turns = [-0.7, -0.35, 0.0, 0.35, 0.7]; exprs = ["neutral", "angry", "worried", "smug", "shock"]
 CW, CH = 540, 620
 surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, CW * 5, CH * len(chars)); c = cairo.Context(surf)

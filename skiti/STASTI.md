@@ -2,7 +2,7 @@
 
 Ikdienas uzdevums ņem **pirmo stāstu no augšas ar statusu `gaida`**, uztaisa to pēc `STILS.md`, publicē un nomaina statusu uz `publicēts GGGG-MM-DD (Post id ...)`.
 Statusi: `gaida` | `publicēts ...` | `NEPUBLICĒT AUTOMĀTISKI` (gaida Ervīna lēmumu).
-Varoņi: Ervīns (A), Kolēģis (B), Inspektors/tehniķis (C), Jānis (nekad nav uz vietas), Klients, Jaunais kolēģis. Katrs beidzas ar NexPact beigu kadru un vienu aicinājumu (noklusēti "Raksti TERMIŅI – parādīsim sistēmu.").
+Varoņi: sk. `skiti/VARONI.md` (Ervīns, Kolēģis, Inspektors, Jānis, Klients, Grāmatvede, Jaunais, Kapteinis, Meistars). Katrā skitā viens savs varonis papildus Ervīnam/Kolēģim/Inspektoram. Katrs beidzas ar NexPact beigu kadru un vienu aicinājumu (noklusēti "Raksti TERMIŅI – parādīsim sistēmu.").
 
 ## Apstiprinātās funkcijas
 
