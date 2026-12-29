@@ -52,3 +52,8 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
 - Inspektora ķiveres nags ir pietiekami augstu, lai uzacis (arī "worried") nekad nepazūd zem tā.
 - Kalendāra/etiķešu tekstu samazina, lai tas ietilpst kartītē (nekad nepārsniedz malu).
 - Aparāta "happy" uzacis ir paceltas un līdzenas; uz leju pret vidu slīpas uzacis nozīmē dusmas.
+
+## Varoņu zīmēšanas labojumi (2026-12-29)
+- Aparāta putekļi nekrīt uz sejas (acis/mute): pelēki plankumi uz acīm izskatās pēc liekām zīlītēm.
+- Zirnekļa mazbērni ir pa labi no aparāta korpusa (ne aiz tā) un ar kājiņām, lai nav tikai punktu rinda.
+- Viens oranžs akcents kadrā attiecas arī uz rekvizītiem: ja subtitros ir oranžs vārds, sistēmas ekrāna "tuvākā termiņa" čips ir dzeltens, nevis oranžs.

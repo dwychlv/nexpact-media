@@ -71,7 +71,9 @@ def extinguisher(ctx, t, info, mood="neutral", dust=0, web=0, clean=False):
     rnd = random.Random(4)
     for k in range(dust * 70):
         x = rnd.uniform(cx - hw, cx + hw); y = rnd.choice([rnd.uniform(top, top + 40), rnd.uniform(top, bot)])
-        poly(ctx, oct_(x, y, rnd.uniform(4, 9)), hx("8C8A84"))
+        r = rnd.uniform(4, 9)
+        if abs(x - cx) < 125 and 895 < y < 1175: continue   # putekļi nekrīt uz sejas (citādi izskatās pēc liekām zīlītēm)
+        poly(ctx, oct_(x, y, r), hx("8C8A84"))
     # cobweb from top-right corner
     if web:
         ctx.set_source_rgba(*hx("C9CCCF"), 0.8); ctx.set_line_width(4)
@@ -88,8 +90,12 @@ def extinguisher(ctx, t, info, mood="neutral", dust=0, web=0, clean=False):
             for k in range(4):
                 ctx.move_to(880, sy); ctx.line_to(880 + sgn * 55, sy - 30 + k * 22); ctx.line_to(880 + sgn * 70, sy - 10 + k * 22); ctx.stroke()
         if web > 1:   # zirnekļa mazbērni
-            for k in range(7):
-                bx = 760 + k * 38 + 6 * math.sin(t * 3 + k); by = 1240 + 12 * math.sin(t * 2.5 + k)
+            ctx.set_line_width(3)
+            for k in range(5):   # pa labi no aparāta (x > cx+hw), ar kājiņām, lai neizskatās pēc punktiem
+                bx = 845 + k * 42 + 5 * math.sin(t * 3 + k); by = 1240 + 12 * math.sin(t * 2.5 + k)
+                for sgn in (-1, 1):
+                    for j in range(3):
+                        ctx.move_to(bx, by); ctx.line_to(bx + sgn * 16, by - 8 + j * 8); ctx.stroke()
                 poly(ctx, oct_(bx, by, 9), hx("111111"))
     if clean:
         for k, (sx, sy) in enumerate([(cx - 210, 880), (cx + 230, 1010), (cx - 200, 1220), (cx + 210, 1420)]):
@@ -111,11 +117,11 @@ def scene_planshete(ctx, t, rel, info):
     for k in range(6):
         y = 640 + k * 85
         hl = (k == 2)
-        poly(ctx, [(365, y), (860, y - 9), (861, y + 55), (366, y + 64)], hx("FFE9DF") if hl else hx("FFFFFF"))
+        poly(ctx, [(365, y), (860, y - 9), (861, y + 55), (366, y + 64)], hx("FFF6D6") if hl else hx("FFFFFF"))
         poly(ctx, [(385, y + 18), (420, y + 17), (420, y + 47), (385, y + 48)], RED)
         poly(ctx, [(440, y + 22), (650, y + 18), (650, y + 32), (440, y + 36)], hx("9AA2A6"))
-        chip = ORG if hl else (hx("4ADE80") if k % 2 == 0 else hx("C8CCCE"))
-        if hl and int(rel * 4) % 2: chip = hx("FF7A45")
+        chip = hx("F2C230") if hl else (hx("4ADE80") if k % 2 == 0 else hx("C8CCCE"))
+        if hl and int(rel * 4) % 2: chip = hx("FFD95A")   # dzeltens: oranžais akcents šajā kadrā ir subtitru vārds "lielā"
         poly(ctx, [(720, y + 14), (840, y + 12), (840, y + 42), (720, y + 44)], chip)
     for sgn in (-1, 1):   # rokas
         hxp = 540 + sgn * 330
