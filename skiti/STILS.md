@@ -94,3 +94,7 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 - **Sērija "Dzirdēji par NexPact?"** un pozicionējums "jebkuram uzņēmumam" (sk. augstāk); ugunsdrošība vairs nav galvenā tēma.
 - Sakrustotām rokām gaismas pastiprinājums tikai tumšam apģērbam (citādi gaišs apģērbs izgaismojas neonā).
 - **Pārbaude:** `varonu_lapa.py` izveido arī `_pilns.png` (visi varoņi pilnā augumā 3 pozās) - apskati abas lapas.
+
+## Guļus poza (2026-12-30)
+- `draw_recline(ctx, c, hip_x, hip_y, s=0.34, ..., phone=True)` - varonis pilnā augumā atlaidies sauļošanās krēslā (sāna skats), tas pats ķermenis un seja no definīcijas; atgriež galvas centru (kamerai/efektiem). Paraugs: `skiti/stasti/2026-12-30-janis-atvalinajuma.py` (plāns kadrs z=1, zvanos kamera pietuvojas sejai līdz 2x).
+- Ainas fonu zīmē ar rezervi (±600 px), lai pietuvinājumā un kameras šūpošanā nerodas melnas malas.

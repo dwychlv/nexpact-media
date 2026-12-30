@@ -677,6 +677,74 @@ def draw_full(ctx, c, ox, feet_y, s=0.39, mouth=0.0, expr="neutral", blink=False
         P([(196, 20), (226, 14), (232, 70), (202, 76)], c["skin_d"])                     # īkšķis
         ctx.restore()
 
+def draw_recline(ctx, c, hip_x, hip_y, s=0.34, mouth=0.0, expr="neutral", blink=False, turn=0.0, bob=0.0,
+                 phone=False, lean=-58, head_lean=-14, lounger=True):
+    """Varonis guļus/atlaidies sauļošanās krēslā (sāna skats): kājas pa labi, rumpis atgāzts pa kreisi augšup.
+    Ķermenis = draw_full ķermenis (tās pašas krāsas/apģērbs), galva = draw_char(body=False) ar to pašu definīciju.
+    lean = rumpja leņķis grādos (negatīvs = atgāzts), head_lean = galvas leņķis (mazāks, lai seja ir gandrīz taisni)."""
+    f = {**FACE_DEFAULT, **c.get("face", {})}
+    th, tt = math.radians(lean), math.radians(head_lean)
+    def rot(x, y, a): return (x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a))
+    def T_torso(x, y):
+        dx, dy = rot(x * s, (y - 1250) * s, th); return (hip_x + dx, hip_y + dy)
+    nx, ny = T_torso(0, 330)
+    hdx, hdy = rot(0, -330 * s, tt); hcx, hcy = nx + hdx, ny + hdy + bob * s
+    def T_head(x, y):
+        dx, dy = rot(x * s, y * s, tt); return (hcx + dx, hcy + dy)
+    pants = PANTS.get(c["style"], hx("2A2D33")); shoe = SHOES.get(c["style"], hx("17181A"))
+    P = lambda pts, col: poly(ctx, pts, col)
+    if lounger:   # sauļošanās krēsls: atzveltne rumpja rāmī (aiz muguras), sēdeklis kāju rāmī (zem kājām), rāmja kājas
+        B, Wt, F = hx("2C86B0"), WHITE, hx("C9CED2")
+        ctx.save(); ctx.translate(hip_x, hip_y); ctx.rotate(-math.pi / 2 + 0.06); ctx.scale(s, s); ctx.translate(0, -1250)
+        P([(-300, 1150), (300, 1150), (300, 2780), (-300, 2780)], F)
+        for k in range(8):
+            y0 = 1170 + k * 200; P([(-280, y0), (280, y0), (280, y0 + 100), (-280, y0 + 100)], B)
+            P([(-280, y0 + 100), (280, y0 + 100), (280, y0 + 200), (-280, y0 + 200)], Wt)
+        ctx.restore()
+        ctx.save(); ctx.translate(hip_x, hip_y); ctx.rotate(th); ctx.scale(s, s); ctx.translate(0, -1250)
+        P([(-330, 120), (330, 120), (330, 1300), (-330, 1300)], F)
+        for k in range(6):
+            y0 = 140 + k * 190; P([(-310, y0), (310, y0), (310, y0 + 95), (-310, y0 + 95)], B)
+            P([(-310, y0 + 95), (310, y0 + 95), (310, y0 + 190), (-310, y0 + 190)], Wt)
+        ctx.restore()
+        for lx, ly in ((hip_x - 40 * s, hip_y + 300 * s), (hip_x + 1500 * s, hip_y + 250 * s)):   # rāmja kājas līdz smiltīm
+            P([(lx - 14 * s, ly), (lx + 14 * s, ly), (lx + 30 * s, ly + 330 * s), (lx - 2 * s, ly + 330 * s)], hx("9AA0A6"))
+        ctx.save(); ctx.translate(hip_x + 700 * s, hip_y + 640 * s); ctx.scale(1, 0.12); ctx.set_source_rgba(0, 0, 0, 0.22)
+        ctx.arc(0, 0, 1000 * s, 0, 2 * math.pi); ctx.fill(); ctx.restore()
+    # kājas pa labi (kāju rāmis = stāvošās kājas pagrieztas par -90°)
+    ctx.save(); ctx.translate(hip_x, hip_y); ctx.rotate(-math.pi / 2 + 0.06); ctx.scale(s, s); ctx.translate(0, -1250)
+    ctx.scale(f["sw"], 1)
+    for sg in (-1, 1):
+        col = pants if sg > 0 else _shade(pants, 0.82)
+        P([(sg * 12, 1240), (sg * 236, 1240), (sg * 205, 1960), (sg * 190, 2640), (sg * 40, 2640), (sg * 32, 1960)], col)
+        P([(sg * 28, 2630), (sg * 200, 2630), (sg * 230, 2680), (sg * 232, 2705), (sg * 22, 2705)], shoe)
+    ctx.restore()
+    # rumpis + rokas rumpja rāmī
+    ctx.save(); ctx.translate(hip_x, hip_y); ctx.rotate(th); ctx.scale(s, s); ctx.translate(0, -1250); ctx.scale(f["sw"], 1)
+    _arm(P, c, -1, "down"); _full_torso(P, c); _arm(P, c, 1, "phone" if phone else "down")
+    ctx.restore()
+    # kakls + galva galvas rāmī
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(tt); ctx.scale(s, s)
+    nk = f["nk"]
+    P([(-70 * nk, 180), (70 * nk, 180), (78 * nk, 380), (-78 * nk, 380)], c["skin_d"])
+    ctx.restore()
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(tt)
+    draw_char(ctx, c, 0, 0, s, mouth, expr, blink, look=turn, turn=turn, body=False)
+    ctx.restore()
+    if phone:   # apakšdelms no elkoņa (rumpja rāmis) līdz ausij (galvas rāmis)
+        e1, e2 = T_torso(422 * f["sw"], 720), T_torso(318 * f["sw"], 740)
+        h1, h2 = T_head(200, 200), T_head(300, 170)
+        sl = c["top_l"]
+        P([e1, e2, h1, h2], sl); P(oct_(*T_torso(370 * f["sw"], 728), 54 * s), sl)
+        ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(tt); ctx.scale(s, s)
+        P([(205, 205), (300, 175), (306, 205), (212, 235)], _shade(sl, 0.85))
+        P([(190, -120), (262, -120), (262, 120), (190, 120)], hx("111214"))
+        P([(198, -108), (254, -108), (254, 108), (198, 108)], hx("2A2E34"))
+        P([(205, 60), (290, 40), (305, 175), (215, 205)], c["skin"])
+        P([(196, 20), (226, 14), (232, 70), (202, 76)], c["skin_d"])
+        ctx.restore()
+    return (hcx, hcy)
+
 def _load_audio(path):
     """Ielādē jebkuru audio failu (mp3/wav) kā mono 44,1 kHz float masīvu (caur ffmpeg)."""
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
