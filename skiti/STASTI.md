@@ -31,7 +31,7 @@ S5. **Pie psihologa** — `gaida`. Uzņēmējs uz dīvāna: "Katru nakti sapņoj
 S6. **Jāņos** — `gaida` (labāk jūnijā; ja rinda pienāk agrāk, izlaid un ņem nākamo). Pie ugunskura viens nevar svinēt: "Pirmdienas atskaite, neviens nezina, kur skaitļi." Ervīns ozollapu vainagā pagriež telefonu. "Tad es varu lēkt pār ugunskuru?" – "Vari." *Jauna aina:* Jāņu ugunskurs.
 S7. **Konkurenti** — `gaida`. Konferencē viens lepojas: "Pie mums 12 cilvēki strādā ar papīriem." Otrs: "Mums viens. Un viņš ir atvaļinājumā." Pirmais izvelk telefonu: "…Kā sauc?" *Savs varonis:* Klients.
 S8. **Jaunais darbinieks** — `gaida`. Pirmā diena: "Kā te viss strādā?" Vecie rāda uz kladi, sienu, klēpjdatoru, Jāņa galvu. Otrā versija: viens ekrāns, viss process. "Tas arī viss?" – "Tas arī viss." *Savs varonis:* Jaunais.
-S9. **Iestrēguši liftā** — `gaida`. Viens dusmojas, ka viss bizness iet caur viņa e-pastu. Otrs: "Dzirdēji par NexPact?" Lifts sāk braukt. "…Ātrāk nekā tavs e-pasts." *Jauna aina:* lifta kabīne. *Savs varonis:* Jaunais vai Meistars.
+S9. **Iestrēguši liftā** — `gaida` (TOP: `skiti/stasti/2026-12-30-lifts.py` gatavs, pilnā augumā; vajag ElevenLabs balsis Jaunais = Liam, Ervīns = Chris un tad renderēt ar `BALSIS=skiti/balsis/2026-12-30-lifts`). Viens dusmojas, ka viss bizness iet caur viņa e-pastu. Otrs: "Dzirdēji par NexPact?" Lifts sāk braukt. "…Ātrāk nekā tavs e-pasts." *Jauna aina:* lifta kabīne. *Savs varonis:* Jaunais vai Meistars.
 S10. **Mammai izskaidrot** — `gaida`. Ervīns skaidro mammai, ko dara NexPact. "Tu taisi Excel?" – "Nē, mammu." Parāda paneli. Mamma: "A, tad tu esi Jānis." *Savs varonis:* JAUNS - Mamma (izveido pēc VARONI.md noteikumiem; balss - sieviete, nav Marta, ja tā ir tālrunim).
 
 ### Ugunsdrošība (balstīts uz apstiprinātajām funkcijām)

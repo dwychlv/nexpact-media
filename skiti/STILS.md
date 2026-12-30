@@ -65,3 +65,8 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 ## Varoņu zīmēšanas labojumi (2026-12-30)
 - Rekvizīti ainas augšā (telefons, ekrāns, kartīte) sākas zemāk par y ≈ 470, lai POV teksts (y 345-441) tos neaizsedz; apakšā tie beidzas virs y ≈ 1290 (subtitri).
 - Ja varoņa roka tur rekvizītu, krāsas ņem no varoņa definīcijas (piem. `KLIENTS["skin"]`, `KLIENTS["top"]`).
+
+## Pilna auguma varoņi (2026-12-30)
+- `draw_full(ctx, c, x, feet_y, s=0.5, ..., arms="down"|"phone"|"cross")` zīmē varoni pilnā augumā: galva un rumpis no `draw_char` (tā pati definīcija), kājas ar varoņa bikšu krāsu no `PANTS`, rokas apģērba krāsā. Paraugs: `skiti/stasti/2026-12-30-lifts.py`.
+- Divi varoņi blakus: s = 0.5, x ≈ 290 un 790 (citādi rokas uzklājas). Pēdas y ≈ 1830, galvas augša ≈ 630 - zem POV teksta.
+- Jauc plāno kadru ar vieglu pietuvinājumu runātājam (1.3-1.4x); pietuvinājuma centrs y ≈ 560, lai augšējie rekvizīti nepalien zem POV.

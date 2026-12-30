@@ -543,6 +543,45 @@ CHARACTERS = {
     "JAUNAIS": (JAUNAIS, bg_office, 0.3), "KAPTEINIS": (KAPTEINIS, bg_deck, -0.25), "MEISTARS": (MEISTARS, bg_workshop, 0.25),
 }
 
+# ---------------- pilna auguma varonis ----------------
+# Bikšu krāsa katram varonim (vienmēr tā pati). Galva un rumpis nāk no draw_char (tā pati definīcija kā tuvplānā).
+PANTS = {"erv": hx("2B3442"), "kol": hx("2A2D33"), "ins": hx("3D4A3A"), "jan": hx("C9B48A"), "klients": hx("2B3A55"),
+         "gramatvede": hx("3A2E2A"), "jaunais": hx("6B6250"), "kapteinis": hx("1F2C46"), "meistars": hx("2F5D8A")}
+
+def draw_full(ctx, c, ox, feet_y, s=0.5, mouth=0.0, expr="neutral", blink=False, turn=0.0, tilt=0.0, bob=0.0,
+              arms="down", step=0.0):
+    """Varonis pilnā augumā. Galvas centrs ir (0,0) varoņa koordinātās, rumpis līdz 1150, kājas līdz 2050.
+    arms: "down" | "phone" (labā roka ar telefonu pie sejas) | "cross" (rokas sakrustotas)."""
+    f = {**FACE_DEFAULT, **c.get("face", {})}
+    oy = feet_y - 2050 * s
+    pants = PANTS.get(c["style"], hx("2A2D33")); pd = tuple(max(0, v - 0.08) for v in pants)
+    ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s)
+    for sg in (-1, 1):
+        st = step * 40 * sg
+        poly(ctx, [(sg * 20, 1100), (sg * 235, 1100), (sg * 205 + st, 1995), (sg * 45 + st, 1995)], pants if sg < 0 else pd)
+        poly(ctx, [(sg * 40 + st, 1990), (sg * 215 + st, 1990), (sg * 240 + st, 2050), (sg * 25 + st, 2050)], hx("17181A"))
+    ctx.restore()
+    draw_char(ctx, c, ox, oy, s, mouth, expr, blink, look=turn, tilt=tilt, turn=turn, bob=bob)
+    ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s); ctx.scale(f["sw"], 1)
+    sk = c["skin"]
+    if arms == "cross":
+        for sg in (-1, 1): poly(ctx, [(sg * 330, 390), (sg * 440, 420), (sg * 430, 760), (sg * 330, 740)], c["top_d"])
+        poly(ctx, [(-360, 600), (330, 640), (320, 760), (-370, 720)], c["top_l"])
+        poly(ctx, [(-330, 650), (360, 610), (370, 720), (-320, 760)], c["top"])
+        poly(ctx, oct_(-350, 640, 55), sk); poly(ctx, oct_(350, 640, 55), sk)
+    else:
+        poly(ctx, [(-330, 390), (-440, 420), (-470, 1060), (-370, 1070)], c["top_d"])
+        poly(ctx, oct_(-420, 1110, 58), sk)
+        if arms == "phone":
+            poly(ctx, [(330, 390), (440, 420), (470, 800), (370, 820)], c["top_l"])
+            poly(ctx, [(370, 820), (470, 800), (290, 90), (200, 130)], c["top_l"])      # apakšdelms uz augšu līdz ausij
+            poly(ctx, [(195, -110), (275, -110), (275, 110), (195, 110)], hx("111214"))  # telefons pie auss
+            poly(ctx, oct_(245, 80, 58), sk)
+        else:
+            poly(ctx, [(330, 390), (440, 420), (470, 1060), (370, 1070)], c["top_l"])
+            poly(ctx, oct_(420, 1110, 58), sk)
+    ctx.restore()
+
 def _load_audio(path):
     """Ielādē jebkuru audio failu (mp3/wav) kā mono 44,1 kHz float masīvu (caur ffmpeg)."""
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
