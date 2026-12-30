@@ -3,6 +3,9 @@
 Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darbu, kur termiņi, Excel un "viens cilvēks zina visu" noved līdz smieklīgai pēdējai frāzei. Paraugs: `skiti/stasti/2026-12-27-janis-zina.py` (Ervīnam patika).
 
 
+## ELEVENLABS TIKAI BALSĪM (Ervīna rīkojums 2026-12-30)
+ElevenLabs lieto TIKAI balsu ģenerēšanai. Attēlus un video ar ElevenLabs (vai citiem AI attēlu/video rīkiem) NEĢENERĒ. Vizuālo daļu taisām paši: 2D dzinējs (`dzinejs.py`) vai 3D low-poly (Blender, `skiti/3d/`).
+
 ## FORMĀTS v3 (Ervīna rīkojums 2026-12-30) — SVARĪGĀKS PAR VISU ZEMĀK
 Ja kāds vecāks noteikums šajā failā ir pretrunā, der šis.
 1. **Pirmajā sekundē kaut kas notiek** (nevis sakustas runājoša seja): zvana telefons, ienāk inspektors / klauvē pie durvīm, Jānis ir pludmalē, kaut kas nokrīt. Skaņas efekts tieši 0. sekundē.
