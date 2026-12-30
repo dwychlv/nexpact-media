@@ -165,6 +165,30 @@ SUBS = {0: "Jāni, kad termiņš?", 1: "Jāni, kāda parole?", 2: "Jāni, esmu p
 ACCENT = ("nezvana",)
 POV = ["POV: termiņus zina", "tikai Jānis"]
 
+def _spectral(noise, SR, shape):
+    """Gluds spektra filtrs (FFT) - bez metāliskās skaņas, ko dod slīdošais vidējais."""
+    F = np.fft.rfft(noise); f = np.fft.rfftfreq(len(noise), 1 / SR); f[0] = 1.0
+    return np.fft.irfft(F * shape(f), n=len(noise))
+
+def vilni(N, SR, rng):
+    """Viļņu skaņa: rozā troksnis ar mīkstu zemfrekvenču filtru + neregulāri viļņi (dažāds stiprums un garums) + putu šņāciens."""
+    t = np.arange(N) / SR
+    body = _spectral(rng.standard_normal(N), SR, lambda f: (1 / np.sqrt(f)) * np.exp(-(f / 900.0) ** 2) * (1 - np.exp(-(f / 70.0) ** 2)))
+    foam = _spectral(rng.standard_normal(N), SR, lambda f: np.exp(-((f - 4200.0) / 2600.0) ** 2))
+    env = np.full(N, 0.32); fenv = np.zeros(N)
+    tt = rng.uniform(-1.0, 0.5)
+    while tt < t[-1]:
+        rise, fall, amp = rng.uniform(1.1, 2.0), rng.uniform(1.8, 3.2), rng.uniform(0.55, 1.0)
+        x = t - tt
+        sw = np.where(x < 0, 0, np.where(x < rise, (x / rise) ** 2, np.exp(-(x - rise) / fall * 2.2)))
+        env += amp * sw
+        xc = x - rise * 0.9                       # putas viļņa galotnē
+        fenv += amp * np.where(xc < 0, 0, np.exp(-xc * 1.6)) * (xc < 2.5)
+        tt += rng.uniform(2.6, 4.6)
+    body /= np.abs(body).max(); foam /= np.abs(foam).max()
+    out = body * env * 0.55 + foam * fenv * 0.22
+    return 0.11 * out / np.abs(out).max()
+
 def main(out):
     vdir = os.environ.get("BALSIS")
     if not vdir: raise SystemExit("Vajag BALSIS=... (ElevenLabs balsis); robotbalsis netiek lietotas.")
@@ -177,11 +201,12 @@ def main(out):
         if "voice" in sh:
             clip = _load_audio(os.path.join(vdir, f"vo_{sh['voice']}.mp3"))
             at = sh["s"] + sh.get("voice_at", 0.25); add(at, 0.85 * clip / np.abs(clip).max()); voice_t[i] = (at, at + len(clip) / SR)
-    x = np.arange(int(DUR * SR)) / SR   # viļņu fons pludmales kadros
-    wav_noise = np.convolve(rng.standard_normal(len(x)), np.ones(90) / 90, mode="same") * (0.55 + 0.45 * np.sin(2 * np.pi * x / 3.2))
+    surf_bg = vilni(int(DUR * SR) + SR, SR, rng)   # dabisks viļņu fons (bez periodiskuma un ķemmes filtra)
     for sh in SHOTS:
         if sh["img"]:
-            a, b = int(sh["s"] * SR), int((sh["s"] + sh["d"]) * SR); audio[a:b] += 1.4 * wav_noise[a:b]
+            a, b = int(sh["s"] * SR), int((sh["s"] + sh["d"]) * SR)
+            fade = np.ones(b - a); f = int(0.08 * SR); fade[:f] = np.linspace(0, 1, f); fade[-f:] = np.linspace(1, 0, f)
+            audio[a:b] += surf_bg[a:b] * fade
     def ping(t):
         xx = np.arange(int(0.16 * SR)) / SR; add(t, 0.22 * np.sin(2 * np.pi * 1568 * xx) * np.exp(-xx * 22) + 0.12 * np.sin(2 * np.pi * 2093 * xx) * np.exp(-xx * 30))
     def buzz(t, d=0.35):
