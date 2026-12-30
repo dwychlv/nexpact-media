@@ -7,10 +7,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from dzinejs import *
 from dzinejs import _shade
 
-def bg_pludmale(ctx, t, horizon=880, palm_x=190):
+def bg_pludmale(ctx, t, horizon=880, palm_x=190, sun_x=880):
     poly(ctx, [(-600, -600), (W + 600, -600), (W + 600, horizon), (-600, horizon)], hx("7EC1E8"))   # debesis (ar rezervi kameras šūpošanai)
     poly(ctx, [(-600, horizon - 260), (W + 600, horizon - 260), (W + 600, horizon), (-600, horizon)], hx("94CDEC"))
-    poly(ctx, oct_(880, 780, 70), hx("F7D046")); poly(ctx, oct_(880, 780, 50), hx("FBE27A"))   # saule (zem POV arī plānajā kadrā)
+    poly(ctx, oct_(sun_x, 780, 70), hx("F7D046")); poly(ctx, oct_(sun_x, 780, 50), hx("FBE27A"))   # saule (zem POV arī plānajā kadrā)
     poly(ctx, [(-600, horizon), (W + 600, horizon), (W + 600, horizon + 220), (-600, horizon + 220)], hx("1F6FA8"))   # jūra
     for k in range(5):
         x = (k * 260 + t * 60) % (W + 200) - 100
@@ -116,7 +116,7 @@ def scene_sistema(ctx, t, rel, info):
     poly(ctx, [(hx0 - 30, 880), (hx0 + 10, 872), (hx0 + 18, 1062), (hx0 - 20, 1070)], ERV["skin_d"])
 
 # ---------- SKATS NO AIZMUGURES (labajā pusē): Jānis sēž krēslā, kājas pret jūru ----------
-def back_head(ctx, c, cx, cy, sc, look=0.0):
+def back_head(ctx, c, cx, cy, sc, look=0.0, side=0.0):
     """Varoņa pakausis no definīcijas krāsām: apaļš galvaskauss ar matiem, ausis, īss kakls, briļļu kājiņa."""
     f = {**FACE_DEFAULT, **c.get("face", {})}
     ctx.save(); ctx.translate(cx, cy); ctx.scale(sc * f["hw"], sc); ctx.rotate(look)
@@ -125,6 +125,7 @@ def back_head(ctx, c, cx, cy, sc, look=0.0):
     P([(-78 * nk, 150), (78 * nk, 150), (88 * nk, 280), (-88 * nk, 280)], c["skin_d"])                  # īss kakls
     P([(-10 * nk, 150), (78 * nk, 150), (88 * nk, 280), (0, 280)], c["skin"])
     for sg, col in ((-1, c["skin_d"]), (1, c["skin"])):                                                  # ausis
+        if sg > 0 and side > 0: sg = 0.9   # labā auss tuvāk sejai
         P([(sg * 192, -30), (sg * 232, -46), (sg * 238, 34), (sg * 196, 58)], col)
         P([(sg * 200, -14), (sg * 220, -24), (sg * 224, 22), (sg * 202, 36)], c["skin_dd"])
     rnd = lambda r, sy, n=14, a0=0: [(r * math.cos(a0 + 2 * math.pi * i / n), r * sy * math.sin(a0 + 2 * math.pi * i / n)) for i in range(n)]
@@ -139,7 +140,13 @@ def back_head(ctx, c, cx, cy, sc, look=0.0):
     P([(30, -150), (90, -190), (140, -120), (100, -110)], _shade(c["hair_l"], 1.06))                                # gaismas atspīdums
     P([(-20, -250), (40, -262), (80, -236), (10, -228)], c["hair_l"])
     P([(-150, 128), (150, 128), (120, 152), (-120, 152)], c["hair_d"])                                    # apcirpta mala
-    P([(190, -44), (290, -66), (292, -52), (192, -30)], hx("111214"))                                     # brilles kājiņa (labā)
+    if side > 0:   # 3/4 no labās: vaiga/žokļa mala, briļļu stikls un kājiņa
+        P([(150, -60), (214, -40), (222, 40), (190, 130), (120, 150), (150, 40)], c["skin"])
+        P([(186, 40), (222, 40), (190, 130), (160, 132)], c["skin_d"])
+        P([(196, -70), (240, -66), (236, -22), (198, -26)], hx("111214"))
+        P([(150, -60), (200, -66), (198, -54), (152, -48)], hx("111214"))
+    else:
+        P([(190, -44), (290, -66), (292, -52), (192, -30)], hx("111214"))                                 # brilles kājiņa (labā)
     ctx.restore()
 
 def phone_screen(ctx, x, y, w, h, n_notif, badge=None, ang=0.0, t=0.0):
@@ -167,45 +174,53 @@ def scene_aizmugure(ctx, t, rel, info):
     o = info["opts"]; c = JAN
     z1 = o.get("zoom", 1.0); z0 = o.get("zoom_from", z1); z = lerp_e(z0, z1, rel / 0.35)
     k = min(1, max(0, (z - 1.0) / 0.8))
-    fx, fy = 560 * (1 - k) + 760 * k, 1100 * (1 - k) + 980 * k
+    fx, fy = 590 * (1 - k) + 760 * k, 1130 * (1 - k) + 1020 * k
     ctx.translate(540, 1050 - 100 * k); ctx.scale(z, z); ctx.translate(-fx, -fy)
-    bg_pludmale(ctx, t, horizon=860, palm_x=1330)
-    # sēdeklis aiziet uz jūras pusi (perspektīvā pa kreisi), uz tā Jāņa izstieptās kājas un pēdas
-    poly(ctx, [(305, 1262), (420, 1262), (215, 1092), (150, 1096)], hx("C9CED2"))
-    poly(ctx, [(318, 1255), (405, 1255), (220, 1105), (165, 1108)], hx("2C86B0"))
+    bg_pludmale(ctx, t, horizon=860, palm_x=1330, sun_x=170)
+    # sēdeklis + Jāņa kājas aiziet pret jūru (kamera aiz/labajā pusē -> pa kreisi, nedaudz augšup); redzamas pēdu zoles
+    poly(ctx, [(385, 1560), (395, 1640), (150, 1420), (140, 1370)], hx("C9CED2"))                         # sēdekļa mala
+    poly(ctx, [(390, 1545), (392, 1610), (160, 1408), (152, 1378)], hx("2C86B0"))
     for k in range(4):
-        y = 1240 - k * 38; x = 330 - k * 46
-        poly(ctx, [(x, y), (x + 70, y), (x + 50, y - 18), (x - 16, y - 18)], WHITE)
-    for (fx_, fy_, ww) in ((206, 1094, 20), (236, 1090, 21)):   # pēdas sēdekļa galā (pirksti uz augšu, pret jūru)
-        poly(ctx, [(fx_ - ww / 2, fy_ + 14), (fx_ - ww / 2 + 2, fy_ - 20), (fx_ + ww / 2, fy_ - 24), (fx_ + ww / 2, fy_ + 14)], c["skin"])
-        poly(ctx, [(fx_ - ww / 2, fy_ + 14), (fx_ - ww / 2 + 2, fy_ - 20), (fx_ - ww / 2 + 7, fy_ - 21), (fx_ - ww / 2 + 6, fy_ + 14)], c["skin_d"])
-    # Jānis: pleci un galva virs atzveltnes
-    poly(ctx, [(330, 1260), (380, 1150), (470, 1122), (560, 1132), (660, 1122), (760, 1150), (820, 1260)], c["top"])
-    poly(ctx, [(560, 1132), (660, 1122), (760, 1150), (820, 1260), (600, 1260)], c["top_l"])
-    poly(ctx, [(500, 1124), (560, 1140), (630, 1124), (560, 1160)], c["top_d"])                            # apkakle
-    for (dx, dy) in [(410, 1200), (520, 1230), (690, 1200), (760, 1235), (600, 1185)]:
+        x = 360 - k * 58; y = 1530 - k * 40
+        poly(ctx, [(x, y), (x + 24, y + 20), (x + 6, y + 64), (x - 16, y + 44)], WHITE)
+    for sg, col in ((0, _shade(PANTS["jan"], 0.85)), (1, PANTS["jan"])):                                   # divas kājas uz sēdekļa
+        d = sg * 30
+        poly(ctx, [(388, 1470 + d), (390, 1530 + d), (196, 1386 + d * 0.6), (190, 1350 + d * 0.6)], col)
+    for sg in (0, 1):                                                                                        # pēdu zoles pret kameru
+        d = sg * 30; fx_, fy_ = 178, 1352 + d * 0.6
+        poly(ctx, oct_(fx_, fy_, 20, 1.5), c["skin_d"]); poly(ctx, oct_(fx_ + 3, fy_ - 6, 13, 1.3), c["skin"])
+    # Jānis: pleci virs atzveltnes, labais plecs tuvāk kamerai
+    poly(ctx, [(380, 1290), (420, 1170), (500, 1130), (580, 1138), (690, 1135), (820, 1170), (880, 1290)], c["top"])
+    poly(ctx, [(580, 1138), (690, 1135), (820, 1170), (880, 1290), (640, 1290)], c["top_l"])
+    poly(ctx, [(520, 1128), (580, 1146), (650, 1132), (585, 1170)], c["top_d"])                            # apkakle
+    for (dx, dy) in [(450, 1220), (540, 1250), (700, 1210), (790, 1245), (620, 1195)]:
         poly(ctx, oct_(dx, dy, 13), WHITE); poly(ctx, oct_(dx, dy, 5), hx("F2D04A"))
-    look = -0.10 if not o.get("calm") else 0.0
-    back_head(ctx, c, 562, 975, 0.56, look=look)
-    # atzveltne (aizsedz muguru): svītrota, ar baltu rāmi, nedaudz no labās perspektīvā
-    poly(ctx, [(300, 1250), (835, 1262), (820, 1760), (318, 1720)], hx("D8DCDE"))
+    calm = o.get("calm")
+    back_head(ctx, c, 585, 985, 0.56, look=(-0.08 if not calm else 0.0), side=1.0)
+    # atzveltne perspektīvā: tālākā (kreisā) mala šaurāka, labajā pusē redzams rāmja sāns
+    poly(ctx, [(370, 1268), (850, 1280), (840, 1790), (380, 1700)], hx("D8DCDE"))
     for i in range(7):
-        x0 = 318 + i * 72; x1 = x0 + 36
-        poly(ctx, [(x0, 1262), (x1, 1263), (x1 + 2, 1726 + i * 4), (x0 + 2, 1722 + i * 4)], hx("2C86B0"))
-    poly(ctx, [(300, 1250), (835, 1262), (835, 1282), (300, 1270)], WHITE)
-    for lx in (330, 800): poly(ctx, [(lx - 10, 1720), (lx + 10, 1724), (lx + 16, 1880), (lx - 4, 1880)], hx("9AA0A6"))
-    ctx.save(); ctx.translate(570, 1890); ctx.scale(1, 0.1); ctx.set_source_rgba(0, 0, 0, 0.22); ctx.arc(0, 0, 330, 0, 2 * math.pi); ctx.fill(); ctx.restore()
-    # labā roka uz roku balsta ar telefonu pār plecu
-    if not o.get("calm"):
+        x0 = 385 + i * 66; x1 = x0 + 33; yb0 = 1702 + i * 13; yb1 = yb0 + 7
+        poly(ctx, [(x0, 1270 + i * 2), (x1, 1271 + i * 2), (x1 + 1, yb1), (x0 + 1, yb0)], hx("2C86B0"))
+    poly(ctx, [(850, 1280), (890, 1262), (880, 1760), (840, 1790)], hx("B4BABE"))                         # rāmja sāns
+    poly(ctx, [(370, 1268), (850, 1280), (890, 1262), (860, 1250), (375, 1250)], WHITE)                   # augšējā mala
+    poly(ctx, [(870, 1385), (975, 1372), (975, 1398), (870, 1410)], hx("C9CED2"))                          # roku balsts
+    poly(ctx, [(950, 1398), (968, 1396), (962, 1730), (946, 1732)], hx("B4BABE"))
+    for (lx, ly) in ((395, 1700), (840, 1790), (930, 1730)):
+        poly(ctx, [(lx - 9, ly), (lx + 9, ly), (lx + 14, ly + 110), (lx - 4, ly + 110)], hx("9AA0A6"))
+    ctx.save(); ctx.translate(640, 1900); ctx.scale(1, 0.1); ctx.set_source_rgba(0, 0, 0, 0.22); ctx.arc(0, 0, 360, 0, 2 * math.pi); ctx.fill(); ctx.restore()
+    # labā roka: īsa piedurkne -> augšdelms -> elkonis uz roku balsta -> saliekts apakšdelms -> plauksta ap telefonu
+    if not calm:
+        poly(ctx, [(800, 1180), (880, 1200), (900, 1290), (820, 1295)], c["top_l"])                        # piedurkne
+        poly(ctx, [(828, 1285), (898, 1285), (928, 1350), (868, 1372)], c["skin"])                         # augšdelms
+        poly(ctx, oct_(905, 1360, 36), c["skin_d"])                                                         # elkonis uz roku balsta
         if o.get("throw"):
             q = min(1, rel / 0.5)
-            ex, ey = 760 - 80 * q, 960 - 300 * q
-            poly(ctx, [(780, 1170), (850, 1160), (ex + 34, ey), (ex - 30, ey + 10)], c["skin"])                 # roka augšup
-            poly(ctx, [(820, 1165), (850, 1160), (ex + 34, ey), (ex + 8, ey + 4)], c["skin_d"])
-            poly(ctx, [(770, 1130), (850, 1125), (860, 1185), (775, 1195)], c["top_l"])                          # piedurkne
-            poly(ctx, oct_(ex + 2, ey - 6, 34), c["skin"])                                                       # plauksta
+            hx_, hy_ = 860 - 120 * q, 1180 - 330 * q
+            poly(ctx, [(872, 1372), (935, 1350), (hx_ + 28, hy_), (hx_ - 26, hy_ + 10)], c["skin"])
+            poly(ctx, oct_(hx_, hy_ - 4, 32), c["skin"])
             if rel < 0.55:
-                px = ex - 300 * q; py = ey - 200 * q + 260 * q * q
+                px = hx_ - 340 * q; py = hy_ - 200 * q + 280 * q * q
                 ctx.save(); ctx.translate(px, py); ctx.rotate(rel * 16)
                 poly(ctx, [(-24, -44), (24, -44), (24, 44), (-24, 44)], hx("111214")); ctx.restore()
             else:
@@ -216,16 +231,16 @@ def scene_aizmugure(ctx, t, rel, info):
                 ctx.set_source_rgba(1, 1, 1, 0.9 * (1 - qq)); ctx.set_line_width(7)
                 ctx.save(); ctx.translate(390, 940); ctx.scale(1, 0.3); ctx.arc(0, 0, 40 + 120 * qq, 0, 2 * math.pi); ctx.restore(); ctx.stroke()
         else:
-            bob = 6 * math.sin(t * 3)
-            poly(ctx, [(800, 1260), (862, 1250), (820, 1060 + bob), (770, 1070 + bob)], c["skin"])             # apakšdelms
-            poly(ctx, [(840, 1255), (862, 1250), (822, 1062 + bob), (805, 1066 + bob)], c["skin_d"])
-            phone_screen(ctx, 790, 985 + bob, 120, 220, o.get("notif", 3), o.get("badge"), ang=0.12,
+            bob = 5 * math.sin(t * 3)
+            poly(ctx, [(872, 1375), (940, 1350), (880, 1135 + bob), (816, 1145 + bob)], c["skin"])            # apakšdelms (saliekts uz augšu)
+            poly(ctx, [(914, 1360), (940, 1350), (880, 1135 + bob), (862, 1138 + bob)], c["skin_d"])
+            phone_screen(ctx, 820, 1010 + bob, 124, 226, o.get("notif", 3), o.get("badge"), ang=0.1,
                          t=rel if o.get("pop") else 0.0)
-            poly(ctx, [(770, 1078 + bob), (845, 1068 + bob), (850, 1110 + bob), (775, 1118 + bob)], c["skin"])   # plauksta zem telefona
-            poly(ctx, [(842, 1000 + bob), (862, 996 + bob), (866, 1070 + bob), (846, 1074 + bob)], c["skin_d"])  # pirksti telefona sānā
-            poly(ctx, [(722, 1040 + bob), (742, 1034 + bob), (748, 1086 + bob), (728, 1092 + bob)], c["skin"])   # īkšķis malā
+            poly(ctx, [(790, 1100 + bob), (878, 1092 + bob), (884, 1150 + bob), (800, 1160 + bob)], c["skin"])   # plauksta zem telefona
+            poly(ctx, [(752, 1070 + bob), (774, 1064 + bob), (782, 1112 + bob), (760, 1118 + bob)], c["skin"])    # rādītājpirksts ap kreiso malu
+            poly(ctx, [(880, 1040 + bob), (898, 1036 + bob), (902, 1100 + bob), (884, 1104 + bob)], c["skin_d"])   # īkšķis labajā malā
             if o.get("buzz") and int(t * 12) % 2:
-                for sg in (-1, 1): poly(ctx, [(790 + sg * 80, 960), (790 + sg * 92, 960), (790 + sg * 92, 1010), (790 + sg * 80, 1010)], WHITE)
+                for sg in (-1, 1): poly(ctx, [(820 + sg * 84, 985), (820 + sg * 96, 985), (820 + sg * 96, 1035), (820 + sg * 84, 1035)], WHITE)
 
 def scene_prieksa(ctx, t, rel, info):
     """Jānis no priekšas tuvplānā: SĒŽ tajā pašā krēslā (svītrota atzveltne aiz pleciem), jūra aiz kameras -> fonā pludmale/kāpas.
