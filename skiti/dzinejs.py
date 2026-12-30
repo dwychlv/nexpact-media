@@ -709,7 +709,8 @@ def _speech(shots, workdir, voices, voice_files=None):
     return out, speech
 
 def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI"), end_head=None, end_body=None,
-           voices=False, brand="NEXPACT", voice_files=None, retro_voice=True, require_all_voices=None):
+           voices=False, brand="NEXPACT", voice_files=None, retro_voice=True, require_all_voices=None,
+           music=False, text_tick=False):
     """voices=True ieslēdz espeak robotbalsi (Ervīns to NEGRIB - neizmanto).
     voice_files={kadra_nr: ceļš} - ElevenLabs balsis. Ja tās dotas, VISĀM replikām jābūt balsij
     (require_all_voices), citādi renderēšana apstājas ar kļūdu - nekad nejauc balsis.
@@ -788,13 +789,13 @@ def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI
         k = int(sec * SR); mm = min(len(sig), n - k)
         if mm > 0 and k >= 0: audio[k:k + mm] += sig[:mm]
     def env_x(L): return np.arange(L) / SR
-    b = 0.0
+    b = 0.0 if music else float("inf")   # fona ritms IZSLĒGTS pēc noklusējuma (Ervīns 2026-12-30: "annoying music")
     while b < starts[-1]:
         x = env_x(int(0.25 * SR)); add(b, 0.06 * np.sin(2 * np.pi * (110 * np.exp(-x * 18) + 40) * x) * np.exp(-x * 12))
         x = env_x(int(0.05 * SR)); add(b + 0.25, 0.025 * rng.standard_normal(len(x)) * np.exp(-x * 80))
         b += 0.5
     for (scene, spk, text, dur, expr, opts), s in zip(SHOTS, starts):
-        if text and scene != "door":
+        if text_tick and text and scene != "door":   # klikšķis pie subtitru maiņas IZSLĒGTS pēc noklusējuma
             x = env_x(int(0.04 * SR)); add(s + 0.02, 0.10 * np.sin(2 * np.pi * 1500 * x) * np.exp(-x * 90))
         if scene in sfx: sfx[scene](add, s, dur, rng)
         elif scene == "chair":
@@ -806,8 +807,7 @@ def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI
             L = int(1.6 * SR); x = env_x(L); noise = np.convolve(rng.standard_normal(L), np.ones(40) / 40, mode="same")
             add(s, 0.5 * noise * np.sin(np.pi * x / x[-1]) ** 2)
         elif scene == "stare":
-            for k in range(4):
-                x = env_x(int(0.03 * SR)); add(s + 0.1 + k * 0.28, 0.3 * np.sin(2 * np.pi * 2200 * x) * np.exp(-x * 150))
+            pass   # agrāk tikšķi (klikšķi) - noņemti
         elif scene == "door":
             for kt in (0.15, 0.55):
                 x = env_x(int(0.15 * SR)); add(s + kt, 0.6 * np.sin(2 * np.pi * 95 * x) * np.exp(-x * 30) + 0.1 * rng.standard_normal(len(x)) * np.exp(-x * 60))

@@ -30,7 +30,7 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
   - **Bezmaksas plāns ļauj tikai VIENU ģenerēšanu vienlaikus.** Sūti replikas pa vienai: `creative_generate_speech` -> `creative_get_flow_run_status` līdz completed -> lejupielādē `download_url` ar curl uz `skiti/balsis/<stāsts>/vo_<kadra nr>.mp3` -> nākamā. Ja atbild "busy", pagaidi ~60 s (`sleep 60`) un mēģini to pašu repliku vēlreiz; kopā ne vairāk kā ~12 mēģinājumi skitam.
   - Renderē ar `BALSIS=skiti/balsis/<stāsts>`. Dzinējs pats apstājas ar kļūdu, ja kādai replikai trūkst balss.
   - Ja ElevenLabs nav pieejams vai visas balsis nesanāk: renderē BEZ balsīm (tikai subtitri + skaņas efekti, `BALSIS` neuzstāda) un to pasaki atskaitē. Robotbalsi neizmanto nekad.
-- **Skaņa:** kluss lo-fi ritms + skaņas efekti (zvans, klauvējiens, tikšķis, "dun"). Nekādas licencētas mūzikas.
+- **Skaņa (Ervīna rīkojums 2026-12-30):** NAV fona mūzikas/ritma un NAV klikšķu pie subtitru maiņām vai tikšķu (dzinējā izslēgts: `music=False`, `text_tick=False` - neieslēdz). Tikai balsis + jēgpilni skaņas efekti ainā (klauvējiens, zvans, lifta raustiens, tvaika šņāciens). Nekādas licencētas mūzikas.
 - **Struktūra:** situācija -> atkārtojums, kas eskalē (piem. "Jānis zina" 3x) -> pagrieziens/negaidīta pēdējā frāze -> beigu kadrs ar aicinājumu. Joks balstās uz ĪSTU sāpi (termiņi, Excel, viens cilvēks zina, papīrs, e-pasts kā sistēma, nav vēstures auditam), nevis uz klienta izsmiešanu.
 
 ## Stingrie noteikumi (no `nexpact-saturs` + Ervīna rīkojumiem)
