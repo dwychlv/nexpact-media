@@ -66,7 +66,10 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 - Rekvizīti ainas augšā (telefons, ekrāns, kartīte) sākas zemāk par y ≈ 470, lai POV teksts (y 345-441) tos neaizsedz; apakšā tie beidzas virs y ≈ 1290 (subtitri).
 - Ja varoņa roka tur rekvizītu, krāsas ņem no varoņa definīcijas (piem. `KLIENTS["skin"]`, `KLIENTS["top"]`).
 
-## Pilna auguma varoņi (2026-12-30)
-- `draw_full(ctx, c, x, feet_y, s=0.5, ..., arms="down"|"phone"|"cross")` zīmē varoni pilnā augumā: galva un rumpis no `draw_char` (tā pati definīcija), kājas ar varoņa bikšu krāsu no `PANTS`, rokas apģērba krāsā. Paraugs: `skiti/stasti/2026-12-30-lifts.py`.
-- Divi varoņi blakus: s = 0.5, x ≈ 290 un 790 (citādi rokas uzklājas). Pēdas y ≈ 1830, galvas augša ≈ 630 - zem POV teksta.
-- Jauc plāno kadru ar vieglu pietuvinājumu runātājam (1.3-1.4x); pietuvinājuma centrs y ≈ 560, lai augšējie rekvizīti nepalien zem POV.
+## Pilna auguma varoņi (2026-12-30, v2)
+- `draw_full(ctx, c, x, feet_y, s=0.4, ..., arms="down"|"phone"|"cross")`: pilnam augumam ir SAVS ķermenis (pleci, krūtis, josta, gurni, kājas ar ceļiem, apavi, rokas ar elkoņiem, ēna zem kājām) un apģērba detaļas pēc `top_style`. Galva nāk no `draw_char(..., body=False)` ar to pašu definīciju, tāpēc seja sakrīt ar tuvplānu.
+- NEKAD neizmanto tuvplāna rumpi (`draw_char` ar body=True) pilnam augumam - tas uz leju paplašinās trapecē un izskatās pēc kleitas.
+- Bikses un apavi katram varonim fiksēti `PANTS` / `SHOES`.
+- Divi varoņi blakus: s = 0.4, x ≈ 300 un 780, pēdas y ≈ 1840 (galvas augša ≈ 620, zem POV teksta).
+- Jauc plāno kadru ar vieglu pietuvinājumu runātājam (1.3-1.4x, centrs y ≈ 560), lai abi paliek kadrā un tablo/rekvizīti nepalien zem POV. Paraugs: `skiti/stasti/2026-12-30-lifts.py`.
+- Pārbaude: visi reģistra varoņi pilnā augumā visās trīs pozās, pikseļoti kā video.

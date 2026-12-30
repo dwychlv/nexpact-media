@@ -215,7 +215,7 @@ def _hair(ctx, P, c):
         P([(208, -20), (212, -150), (180, -200), (170, -130), (186, -20)], c["hair"])
         P([(-60, -226), (40, -232), (20, -214), (-50, -210)], c["skin_l"])
 
-def draw_char(ctx, c, ox, oy, s=1.0, mouth=0.0, expr="neutral", blink=False, look=0.0, tilt=0.0, turn=0.0, bob=0.0):
+def draw_char(ctx, c, ox, oy, s=1.0, mouth=0.0, expr="neutral", blink=False, look=0.0, tilt=0.0, turn=0.0, bob=0.0, body=True):
     f = {**FACE_DEFAULT, **c.get("face", {})}
     ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s)
     P = lambda pts, col: poly(ctx, pts, col)
@@ -225,9 +225,10 @@ def draw_char(ctx, c, ox, oy, s=1.0, mouth=0.0, expr="neutral", blink=False, loo
     ctx.translate(hs, 0); ctx.scale(hw, 1); _hair_back(P, c); ctx.restore()
     # neck + torso
     nk = f["nk"]
-    P([(-80 * nk, 180), (80 * nk, 180), (88 * nk, 340), (-88 * nk, 340)], c["skin_d"])
-    P([(-75 * nk, 240), (75 * nk, 240), (82 * nk, 292), (-82 * nk, 292)], c["skin_dd"])
-    ctx.save(); ctx.scale(f["sw"], 1); _torso(P, c, f); ctx.restore()
+    if body:
+        P([(-80 * nk, 180), (80 * nk, 180), (88 * nk, 340), (-88 * nk, 340)], c["skin_d"])
+        P([(-75 * nk, 240), (75 * nk, 240), (82 * nk, 292), (-82 * nk, 292)], c["skin_dd"])
+        ctx.save(); ctx.scale(f["sw"], 1); _torso(P, c, f); ctx.restore()
     # head (tilts around the neck)
     ctx.save(); ctx.translate(0, bob); ctx.translate(0, 230); ctx.rotate(tilt); ctx.translate(0, -230)
     # hs: skull + hair shift together, so the hairline always sits on the head
@@ -544,43 +545,136 @@ CHARACTERS = {
 }
 
 # ---------------- pilna auguma varonis ----------------
-# Bikšu krāsa katram varonim (vienmēr tā pati). Galva un rumpis nāk no draw_char (tā pati definīcija kā tuvplānā).
+# Pilnam augumam ir SAVS ķermenis (ne tuvplāna rumpis): pleci, krūtis, josta, gurni, kājas, rokas ar elkoņiem.
+# Galva (seja, mati, ausis) nāk no draw_char ar to pašu definīciju kā tuvplānā, tāpēc varonis izskatās vienādi.
+# Proporcijas varoņa koordinātās: galvas centrs (0,0), zods ~265, pleci 330, josta 1060, gurni 1250, pēdas 2700.
 PANTS = {"erv": hx("2B3442"), "kol": hx("2A2D33"), "ins": hx("3D4A3A"), "jan": hx("C9B48A"), "klients": hx("2B3A55"),
          "gramatvede": hx("3A2E2A"), "jaunais": hx("6B6250"), "kapteinis": hx("1F2C46"), "meistars": hx("2F5D8A")}
+SHOES = {"erv": hx("1A1A1C"), "kol": hx("E8E8E4"), "ins": hx("5A3A22"), "jan": hx("8A6A44"), "klients": hx("201812"),
+         "gramatvede": hx("4A2A22"), "jaunais": hx("E8E8E4"), "kapteinis": hx("141414"), "meistars": hx("3A2A1E")}
+FULL_H = 3050   # galvas augša (-350) līdz pēdām (2700)
 
-def draw_full(ctx, c, ox, feet_y, s=0.5, mouth=0.0, expr="neutral", blink=False, turn=0.0, tilt=0.0, bob=0.0,
-              arms="down", step=0.0):
-    """Varonis pilnā augumā. Galvas centrs ir (0,0) varoņa koordinātās, rumpis līdz 1150, kājas līdz 2050.
-    arms: "down" | "phone" (labā roka ar telefonu pie sejas) | "cross" (rokas sakrustotas)."""
+def _shade(col, k): return tuple(min(1, max(0, v * k)) for v in col)
+
+def _full_torso(P, c):
+    st = c.get("top_style", c["style"]); T, Tl, Td = c["top"], c["top_l"], c["top_d"]
+    body = [(-305, 340), (-120, 318), (0, 330), (120, 318), (305, 340), (300, 470), (225, 1060), (240, 1250), (-240, 1250), (-225, 1060), (-300, 470)]
+    P(body, T)
+    P([(120, 318), (305, 340), (300, 470), (225, 1060), (240, 1250), (130, 1250), (150, 600)], Tl)   # gaismas puse
+    P([(-305, 340), (-200, 330), (-215, 560), (-175, 1250), (-240, 1250), (-225, 1060), (-300, 470)], Td)  # ēnas puse
+    if st == "erv":
+        P([(-100, 316), (-60, 336), (0, 344), (60, 336), (100, 316), (106, 330), (62, 352), (0, 362), (-62, 352), (-106, 330)], Tl)
+        P([(-228, 1060), (228, 1060), (238, 1110), (-238, 1110)], _shade(T, 0.7))
+    elif st == "kol":   # hūdija: kapuce ap kaklu, auklas, kabata, apakšmala
+        P([(-170, 322), (-100, 314), (0, 352), (100, 314), (170, 322), (130, 400), (0, 420), (-130, 400)], Td)
+        P([(-38, 400), (-28, 400), (-28, 560), (-38, 560)], WHITE); P([(28, 400), (38, 400), (38, 560), (28, 560)], WHITE)
+        P([(-160, 820), (160, 820), (180, 1000), (-180, 1000)], Td)
+        P([(-230, 1180), (230, 1180), (240, 1250), (-240, 1250)], Td)
+    elif st == "ins":   # pelēks krekls + atstarojošā veste
+        V, Vd, R = hx("D9E021"), hx("B5BB18"), hx("C9CED2")
+        P([(-260, 360), (-120, 322), (-60, 345), (-110, 1250), (-240, 1250), (-225, 1060), (-285, 470)], V)
+        P([(260, 360), (120, 322), (60, 345), (110, 1250), (240, 1250), (225, 1060), (285, 470)], Vd)
+        for y in (760, 960):
+            P([(-262, y), (-90, y), (-92, y + 34), (-258, y + 34)], R); P([(262, y), (90, y), (92, y + 34), (258, y + 34)], R)
+    elif st == "jan":
+        P([(-100, 318), (0, 470), (100, 318), (60, 318), (0, 420), (-60, 318)], c["skin_d"])
+        P([(-110, 318), (-20, 480), (-60, 520), (-170, 340)], Tl); P([(110, 318), (20, 480), (60, 520), (170, 340)], Td)
+        for (dx, dy) in [(-200, 500), (-120, 700), (-220, 900), (180, 520), (200, 760), (110, 960), (-60, 1100), (60, 820)]:
+            P(oct_(dx, dy, 22), WHITE); P(oct_(dx, dy, 8), hx("F2D04A"))
+    elif st == "suit":
+        P([(-100, 318), (0, 640), (100, 318), (60, 322), (0, 380), (-60, 322)], hx("F0F0EE"))
+        P([(-14, 352), (14, 352), (24, 380), (0, 640), (-24, 380)], hx("7A1F2B"))
+        P([(-100, 318), (-170, 350), (-50, 760), (0, 640)], Td); P([(100, 318), (170, 350), (50, 760), (0, 640)], Tl)
+        P([(0, 640), (8, 1250), (-8, 1250)], Td)
+        for by in (840, 980): P(oct_(-22, by, 11), _shade(T, 0.6))
+    elif st == "cardigan":
+        P([(-100, 318), (-40, 1250), (40, 1250), (100, 318), (60, 322), (0, 360), (-60, 322)], hx("EEEAE2"))
+        for by in (560, 760, 960): P(oct_(-58, by, 10), Td)
+    elif st == "captain":
+        P([(-100, 318), (0, 430), (100, 318), (60, 322), (0, 380), (-60, 322)], hx("F0F0EE"))
+        for by in (560, 760, 960):
+            P(oct_(-70, by, 15), hx("D4AF37")); P(oct_(70, by, 15), hx("D4AF37"))
+        P([(-305, 340), (-215, 330), (-212, 372), (-302, 384)], hx("D4AF37")); P([(305, 340), (215, 330), (212, 372), (302, 384)], hx("D4AF37"))
+        P([(-228, 1060), (228, 1060), (238, 1110), (-238, 1110)], hx("101826"))
+    elif st == "overalls":
+        B, Bd = hx("2F5D8A"), hx("244A6E")
+        P([(-170, 340), (-120, 340), (-130, 700), (-180, 700)], B); P([(170, 340), (120, 340), (130, 700), (180, 700)], Bd)
+        P([(-200, 700), (200, 700), (240, 1250), (-240, 1250)], B)
+        P(oct_(-155, 700, 13), hx("C9CED2")); P(oct_(155, 700, 13), hx("C9CED2"))
+        P([(-80, 780), (80, 780), (80, 900), (-80, 900)], Bd)
+    elif st == "sweater":
+        P([(-100, 314), (-30, 380), (0, 350), (30, 380), (100, 314), (60, 318), (0, 344), (-60, 318)], WHITE)
+        P([(-232, 1170), (232, 1170), (240, 1250), (-240, 1250)], Td)
+        for x in range(-210, 220, 40): P([(x, 1176), (x + 8, 1176), (x + 8, 1244), (x, 1244)], _shade(Td, 0.85))
+
+def _arm(P, c, sg, pose):
+    """sg=-1 kreisā (ēnas) puse, +1 labā (gaismas) puse. Plecs (±300,360)."""
+    sleeve = c["top_l"] if sg > 0 else c["top_d"]; cuff = _shade(sleeve, 0.85); sk = c["skin"]
+    if c.get("top_style", c["style"]) == "jan": cuff = sleeve
+    sh = (sg * 300, 360)
+    if pose == "phone" and sg > 0:   # tikai augšdelms; apakšdelms ar telefonu tiek zīmēts priekšā galvai (draw_full)
+        el = (370, 720)
+        P([(sh[0] - 60, sh[1]), (sh[0] + 55, sh[1] + 20), (el[0] + 52, el[1]), (el[0] - 52, el[1] + 20)], sleeve)
+        return
+    if pose == "cross":
+        el = (sg * 330, 780)
+        P([(sh[0] - sg * 60, sh[1]), (sh[0] + sg * 55, sh[1] + 20), (el[0] + sg * 50, el[1]), (el[0] - sg * 55, el[1])], sleeve)
+        return   # apakšdelmi tiek zīmēti pāri krūtīm draw_full beigās
+    el = (sg * 325, 820); wr = (sg * 320, 1220)
+    P([(sh[0] - sg * 60, sh[1]), (sh[0] + sg * 55, sh[1] + 20), (el[0] + sg * 52, el[1]), (el[0] - sg * 50, el[1])], sleeve)
+    P([(el[0] - sg * 50, el[1]), (el[0] + sg * 52, el[1]), (wr[0] + sg * 44, wr[1]), (wr[0] - sg * 44, wr[1])], sleeve)
+    P([(wr[0] - sg * 46, wr[1] - 30), (wr[0] + sg * 46, wr[1] - 30), (wr[0] + sg * 46, wr[1]), (wr[0] - sg * 46, wr[1])], cuff)
+    P([(wr[0] - sg * 38, wr[1]), (wr[0] + sg * 40, wr[1]), (wr[0] + sg * 34, wr[1] + 95), (wr[0] - sg * 30, wr[1] + 100)], sk)
+
+def draw_full(ctx, c, ox, feet_y, s=0.39, mouth=0.0, expr="neutral", blink=False, turn=0.0, tilt=0.0, bob=0.0,
+              arms="down", step=0.0, shadow=True):
+    """Varonis pilnā augumā (pēdas uz feet_y). arms: "down" | "phone" | "cross"."""
     f = {**FACE_DEFAULT, **c.get("face", {})}
-    oy = feet_y - 2050 * s
-    pants = PANTS.get(c["style"], hx("2A2D33")); pd = tuple(max(0, v - 0.08) for v in pants)
+    oy = feet_y - 2700 * s
+    pants = PANTS.get(c["style"], hx("2A2D33")); shoe = SHOES.get(c["style"], hx("17181A"))
     ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s)
+    P = lambda pts, col: poly(ctx, pts, col)
+    if shadow:
+        ctx.save(); ctx.translate(0, 2700); ctx.scale(1, 0.18); ctx.set_source_rgba(0, 0, 0, 0.28)
+        ctx.arc(0, 0, 330, 0, 2 * math.pi); ctx.fill(); ctx.restore()
+    ctx.save(); ctx.scale(f["sw"], 1)
+    # kājas
     for sg in (-1, 1):
-        st = step * 40 * sg
-        poly(ctx, [(sg * 20, 1100), (sg * 235, 1100), (sg * 205 + st, 1995), (sg * 45 + st, 1995)], pants if sg < 0 else pd)
-        poly(ctx, [(sg * 40 + st, 1990), (sg * 215 + st, 1990), (sg * 240 + st, 2050), (sg * 25 + st, 2050)], hx("17181A"))
-    ctx.restore()
-    draw_char(ctx, c, ox, oy, s, mouth, expr, blink, look=turn, tilt=tilt, turn=turn, bob=bob)
-    ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s); ctx.scale(f["sw"], 1)
-    sk = c["skin"]
+        st = step * 50 * sg; col = pants if sg > 0 else _shade(pants, 0.82)
+        P([(sg * 12, 1240), (sg * 236, 1240), (sg * 205 + st, 1960), (sg * 190 + st, 2640), (sg * 40 + st, 2640), (sg * 32 + st, 1960)], col)
+        P([(sg * 120 + st, 1900), (sg * 205 + st, 1960), (sg * 200 + st, 2000), (sg * 118 + st, 1950)], _shade(col, 0.85))   # celis
+        P([(sg * 28 + st, 2630), (sg * 200 + st, 2630), (sg * 230 + st, 2680), (sg * 232 + st, 2705), (sg * 22 + st, 2705)], shoe)
+    # kakls
+    nk = f["nk"]
+    P([(-70 * nk, 180), (70 * nk, 180), (78 * nk, 340), (-78 * nk, 340)], c["skin_d"])
+    P([(-66 * nk, 250), (66 * nk, 250), (72 * nk, 300), (-72 * nk, 300)], c["skin_dd"])
+    _arm(P, c, -1, arms)            # aizmugurējā roka zem rumpja malas
+    _full_torso(P, c)
+    _arm(P, c, 1, arms)
     if arms == "cross":
-        for sg in (-1, 1): poly(ctx, [(sg * 330, 390), (sg * 440, 420), (sg * 430, 760), (sg * 330, 740)], c["top_d"])
-        poly(ctx, [(-360, 600), (330, 640), (320, 760), (-370, 720)], c["top_l"])
-        poly(ctx, [(-330, 650), (360, 610), (370, 720), (-320, 760)], c["top"])
-        poly(ctx, oct_(-350, 640, 55), sk); poly(ctx, oct_(350, 640, 55), sk)
-    else:
-        poly(ctx, [(-330, 390), (-440, 420), (-470, 1060), (-370, 1070)], c["top_d"])
-        poly(ctx, oct_(-420, 1110, 58), sk)
-        if arms == "phone":
-            poly(ctx, [(330, 390), (440, 420), (470, 800), (370, 820)], c["top_l"])
-            poly(ctx, [(370, 820), (470, 800), (290, 90), (200, 130)], c["top_l"])      # apakšdelms uz augšu līdz ausij
-            poly(ctx, [(195, -110), (275, -110), (275, 110), (195, 110)], hx("111214"))  # telefons pie auss
-            poly(ctx, oct_(245, 80, 58), sk)
-        else:
-            poly(ctx, [(330, 390), (440, 420), (470, 1060), (370, 1070)], c["top_l"])
-            poly(ctx, oct_(420, 1110, 58), sk)
-    ctx.restore()
+        sk = c["skin"]
+        lo, hi = _shade(c["top_l"], 1.25), _shade(c["top_l"], 1.7)
+        P([(-300, 860), (300, 800), (300, 840), (-300, 900)], _shade(c["top_d"], 0.6))      # ēna zem rokām
+        P([(-340, 760), (250, 700), (262, 800), (-330, 860)], c["top_d"])                    # aizmugurējais apakšdelms
+        P([(-250, 700), (340, 760), (330, 860), (-262, 800)], lo)                            # priekšējais apakšdelms
+        P([(-250, 700), (340, 760), (338, 778), (-252, 718)], hi)                            # gaismas mala
+        P([(-262, 800), (330, 860), (328, 872), (-262, 812)], _shade(c["top_d"], 0.7))       # krokas līnija
+        P(oct_(300, 770, 48), sk); P(oct_(-300, 760, 48), c["skin_d"])
+    ctx.restore(); ctx.restore()
+    # galva no tās pašas definīcijas (bez tuvplāna rumpja)
+    draw_char(ctx, c, ox, oy, s, mouth, expr, blink, look=turn, tilt=tilt, turn=turn, bob=bob, body=False)
+    if arms == "phone":   # roka ar telefonu ir PRIEKŠĀ galvai (pie auss)
+        ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s); ctx.scale(f["sw"], 1)
+        P = lambda pts, col: poly(ctx, pts, col)
+        sl = c["top_l"]
+        P([(422, 720), (318, 740), (200, 200), (300, 170)], sl)                         # apakšdelms
+        P(oct_(370, 728, 54), sl)                                                        # elkonis
+        P([(205, 205), (300, 175), (306, 205), (212, 235)], _shade(sl, 0.85))            # aproce
+        P([(190, -120), (262, -120), (262, 120), (190, 120)], hx("111214"))              # telefons pie auss
+        P([(198, -108), (254, -108), (254, 108), (198, 108)], hx("2A2E34"))
+        P([(205, 60), (290, 40), (305, 175), (215, 205)], c["skin"])                     # plauksta
+        P([(196, 20), (226, 14), (232, 70), (202, 76)], c["skin_d"])                     # īkšķis
+        ctx.restore()
 
 def _load_audio(path):
     """Ielādē jebkuru audio failu (mp3/wav) kā mono 44,1 kHz float masīvu (caur ffmpeg)."""
