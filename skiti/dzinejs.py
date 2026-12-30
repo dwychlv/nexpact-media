@@ -480,10 +480,10 @@ def is_blink(t, seed): return ((t * 0.33 + seed) % 1.0) < 0.045
 
 def end_card(ctx, head=None, body=None, brand="NEXPACT"):
     head = head or [("TERMIŅI", WHITE), ("NEDZĪVO", WHITE), ("VIENĀ GALVĀ", ORG)]
-    body = body or ["Raksti TERMIŅI –", "parādīsim sistēmu."]
+    body = ["Raksti TERMIŅI –", "parādīsim sistēmu."] if body is None else body   # [] = bez aicinājuma rindas (formāts v3: tikai jautājums)
     ctx.set_source_rgb(0, 0, 0); ctx.paint()
     ctx.select_font_face("Archivo Black"); ctx.set_font_size(112)
-    total = len(head) * 132 + 40 + len(body) * 100
+    total = len(head) * 132 + (40 + len(body) * 100 if body else 0)
     y = 760 - total / 2 + 90
     for t_, col in head:
         e = ctx.text_extents(t_); ctx.set_source_rgb(*col); ctx.move_to(540 - e[4] / 2, y); ctx.show_text(t_); y += 132
