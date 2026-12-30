@@ -57,3 +57,7 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
 - Aparāta putekļi nekrīt uz sejas (acis/mute): pelēki plankumi uz acīm izskatās pēc liekām zīlītēm.
 - Zirnekļa mazbērni ir pa labi no aparāta korpusa (ne aiz tā) un ar kājiņām, lai nav tikai punktu rinda.
 - Viens oranžs akcents kadrā attiecas arī uz rekvizītiem: ja subtitros ir oranžs vārds, sistēmas ekrāna "tuvākā termiņa" čips ir dzeltens, nevis oranžs.
+
+## Varoņu zīmēšanas labojumi (2026-12-30)
+- Rekvizīti ainas augšā (telefons, ekrāns, kartīte) sākas zemāk par y ≈ 470, lai POV teksts (y 345-441) tos neaizsedz; apakšā tie beidzas virs y ≈ 1290 (subtitri).
+- Ja varoņa roka tur rekvizītu, krāsas ņem no varoņa definīcijas (piem. `KLIENTS["skin"]`, `KLIENTS["top"]`).
