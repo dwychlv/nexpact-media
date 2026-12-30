@@ -73,3 +73,12 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 - Divi varoņi blakus: s = 0.4, x ≈ 300 un 780, pēdas y ≈ 1840 (galvas augša ≈ 620, zem POV teksta).
 - Jauc plāno kadru ar vieglu pietuvinājumu runātājam (1.3-1.4x, centrs y ≈ 560), lai abi paliek kadrā un tablo/rekvizīti nepalien zem POV. Paraugs: `skiti/stasti/2026-12-30-lifts.py`.
 - Pārbaude: visi reģistra varoņi pilnā augumā visās trīs pozās, pikseļoti kā video.
+
+## Ervīna aizrādījumi 2026-12-30 (obligāti katram skitam)
+- **Profesionāls izskats, viss labi uzģenerēts:** detalizēti foni (gaisma, ēnas, perspektīva, materiāli), nevis tukšas plaknes; katram kadram jāizskatās kā pabeigtam, ne melnrakstam.
+- **Pilns augums tikai ar `draw_full` v2** (īsts ķermenis). Rumpis nekad neizskatās pēc kleitas/trapeces; rokas atšķiras no apģērba (gaisma/ēna), telefons pie auss ar saliektu roku.
+- **Kompozīcija:** jauc plāno pilna auguma kadru (vide, fiziskais joks) ar tuvplāniem/pietuvinājumiem replikām.
+- **Skaņa:** nav fona mūzikas/ritma, nav klikšķu. Tikai ElevenLabs balsis + jēgpilni ainas efekti.
+- **Sērija "Dzirdēji par NexPact?"** un pozicionējums "jebkuram uzņēmumam" (sk. augstāk); ugunsdrošība vairs nav galvenā tēma.
+- Sakrustotām rokām gaismas pastiprinājums tikai tumšam apģērbam (citādi gaišs apģērbs izgaismojas neonā).
+- **Pārbaude:** `varonu_lapa.py` izveido arī `_pilns.png` (visi varoņi pilnā augumā 3 pozās) - apskati abas lapas.

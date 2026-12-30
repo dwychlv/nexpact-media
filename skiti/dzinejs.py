@@ -653,7 +653,8 @@ def draw_full(ctx, c, ox, feet_y, s=0.39, mouth=0.0, expr="neutral", blink=False
     _arm(P, c, 1, arms)
     if arms == "cross":
         sk = c["skin"]
-        lo, hi = _shade(c["top_l"], 1.25), _shade(c["top_l"], 1.7)
+        lum = 0.3 * c["top_l"][0] + 0.59 * c["top_l"][1] + 0.11 * c["top_l"][2]
+        lo, hi = (_shade(c["top_l"], 1.25), _shade(c["top_l"], 1.7)) if lum < 0.25 else (c["top_l"], _shade(c["top_l"], 1.1))   # gaišam apģērbam bez neona
         P([(-300, 860), (300, 800), (300, 840), (-300, 900)], _shade(c["top_d"], 0.6))      # ēna zem rokām
         P([(-340, 760), (250, 700), (262, 800), (-330, 860)], c["top_d"])                    # aizmugurējais apakšdelms
         P([(-250, 700), (340, 760), (330, 860), (-262, 800)], lo)                            # priekšējais apakšdelms
