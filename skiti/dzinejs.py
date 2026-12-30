@@ -779,7 +779,9 @@ def _speech(shots, workdir, voices, voice_files=None):
 
 def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI"), end_head=None, end_body=None,
            voices=False, brand="NEXPACT", voice_files=None, retro_voice=True, require_all_voices=None,
-           music=False, text_tick=False):
+           music=False, text_tick=False, px=1):
+    """px=1: HD - pasaule zīmēta pilnā 1080x1920 ar gludām malām (Ervīna rīkojums 2026-12-30 "kvalitatīvi 2D video").
+    px=4: vecais rupjo pikseļu (PS2) režīms."""
     """voices=True ieslēdz espeak robotbalsi (Ervīns to NEGRIB - neizmanto).
     voice_files={kadra_nr: ceļš} - ElevenLabs balsis. Ja tās dotas, VISĀM replikām jābūt balsij
     (require_all_voices), citādi renderēšana apstājas ar kļūdu - nekad nejauc balsis.
@@ -800,10 +802,22 @@ def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI
     starts = np.cumsum([0] + [s[3] for s in SHOTS])[:-1]
     NF = int(round(DUR * FPS))
 
+    # mutes kustība pēc ĪSTĀS balss skaļuma (lūpu sinhronizācija), nevis pēc vienmērīga ritma
+    ENV = {}
+    for k, clip in SPEECH.items():
+        if np.abs(clip).max() > 0:
+            hop = 44100 // FPS
+            fr = np.array([np.sqrt((clip[j:j + hop] ** 2).mean()) for j in range(0, len(clip), hop)])
+            pk = np.percentile(fr, 90) or 1.0
+            ENV[k] = np.clip(fr / pk, 0, 1) ** 0.8
+
     def mouth_amt(i, rel):
         if i not in SPEECH: return 0
         sp = len(SPEECH[i]) / 44100
         if rel < 0.12 or rel > 0.12 + sp: return 0
+        if i in ENV:
+            j = int((rel - 0.12) * FPS); e = ENV[i]
+            return float(e[min(j, len(e) - 1)])
         return max(0, math.sin(rel * 2 * math.pi * 5.5)) ** 0.7
 
     def draw_world(ctx, i, t, rel):
@@ -897,7 +911,8 @@ def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI
         w.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
 
     # ---- video ----
-    lo = cairo.ImageSurface(cairo.FORMAT_ARGB32, LW_, LH_); lctx = cairo.Context(lo)
+    lw, lh = W // px, H // px
+    lo = cairo.ImageSurface(cairo.FORMAT_ARGB32, lw, lh); lctx = cairo.Context(lo)
     hi_bytes = bytearray(H * W * 4); hi_buf = np.frombuffer(hi_bytes, dtype=np.uint8).reshape(H, W * 4)
     hi = cairo.ImageSurface.create_for_data(hi_bytes, cairo.FORMAT_ARGB32, W, H, W * 4); hctx = cairo.Context(hi)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -910,10 +925,14 @@ def render(shots, pov, out, scenes=None, sfx=None, accent_words=("Jāni", "JĀNI
         if scene == "end":
             end_card(hctx, end_head, end_body, brand)
         else:
-            lctx.save(); lctx.scale(1 / PX, 1 / PX); lctx.set_source_rgb(0, 0, 0); lctx.paint(); draw_world(lctx, i, t, rel); lctx.restore()
-            lo.flush()
-            a = np.frombuffer(lo.get_data(), dtype=np.uint8).reshape(LH_, LW_, 4)
-            hi.flush(); hi_buf[:, :] = np.repeat(np.repeat(a, PX, axis=0), PX, axis=1).reshape(H, W * 4); hi.mark_dirty()
+            if px == 1:   # HD: tieši pilnā izšķirtspējā, gludas malas
+                hctx.save(); hctx.set_source_rgb(0, 0, 0); hctx.paint(); hctx.set_antialias(cairo.ANTIALIAS_BEST)
+                draw_world(hctx, i, t, rel); hctx.restore()
+            else:
+                lctx.save(); lctx.scale(1 / px, 1 / px); lctx.set_source_rgb(0, 0, 0); lctx.paint(); draw_world(lctx, i, t, rel); lctx.restore()
+                lo.flush()
+                a = np.frombuffer(lo.get_data(), dtype=np.uint8).reshape(lh, lw, 4)
+                hi.flush(); hi_buf[:, :] = np.repeat(np.repeat(a, px, axis=0), px, axis=1).reshape(H, W * 4); hi.mark_dirty()
             for k, l in enumerate(pov): outlined(hctx, l, 540, 345 + k * 96, 80)
             if text:
                 for k, l in enumerate(wrap(hctx, text, 80, 830)): outlined(hctx, l, 540, 1360 + k * 96, 80, accent_words)
