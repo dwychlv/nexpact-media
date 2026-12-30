@@ -16,6 +16,9 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
 - **Krāsas:** NexPact oranžs #E4551C tikai VIENAM akcentam kadrā (atslēgas vārds subtitros, piem. "Jānis", vai viena detaļa kā līmlapiņa). Teksts #EDF0EF ar melnu kontūru.
 - **Beigu kadrs:** tīrs NexPact melnais stils: Archivo Black virsraksts 3 rindās (pēdējā oranža) + Inter aicinājums + mazs "NEXPACT". Viens aicinājums.
 
+## Sērija "Dzirdēji par NexPact?" (no 2026-12-30)
+Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kārtību (papīri, Excel, e-pasts, nav vēstures auditam), eskalē 2-3 replikās; (2) **mierīgais** - Ervīns (vai cits mierīgs tēls) ar kafiju klausās un māj; (3) **frāze** "Dzirdēji par NexPact?" + viena rinda, ko mēs darām; (4) **ekrāns** - pagriež datoru/telefonu, redzams shematisks panelis; (5) **pagrieziens** - negaidīta pēdējā frāze. Vide drīkst būt arī ārpus biroja (pirts, ezers, Jāņu ugunskurs, lifts, psihologa kabinets) - jaunas ainas zīmē plakano poligonu stilā un, ja noderēs vēlāk, pārcel uz `dzinejs.py`.
+
 ## Teksts un skaņa
 - **Garums 30-45 s**, 12-20 kadri + beigu kadrs.
 - **Pirmais kadrs:** POV teksts + pirmā replika redzama jau nultajā kadrā. Galvenā doma skaidra līdz 5. sekundei.
@@ -28,12 +31,13 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
   - Renderē ar `BALSIS=skiti/balsis/<stāsts>`. Dzinējs pats apstājas ar kļūdu, ja kādai replikai trūkst balss.
   - Ja ElevenLabs nav pieejams vai visas balsis nesanāk: renderē BEZ balsīm (tikai subtitri + skaņas efekti, `BALSIS` neuzstāda) un to pasaki atskaitē. Robotbalsi neizmanto nekad.
 - **Skaņa:** kluss lo-fi ritms + skaņas efekti (zvans, klauvējiens, tikšķis, "dun"). Nekādas licencētas mūzikas.
-- **Struktūra:** situācija -> atkārtojums, kas eskalē (piem. "Jānis zina" 3x) -> pagrieziens/negaidīta pēdējā frāze -> beigu kadrs ar aicinājumu. Joks balstās uz ĪSTU sāpi (termiņi, Excel, viens cilvēks zina, papīrs), nevis uz klienta izsmiešanu.
+- **Struktūra:** situācija -> atkārtojums, kas eskalē (piem. "Jānis zina" 3x) -> pagrieziens/negaidīta pēdējā frāze -> beigu kadrs ar aicinājumu. Joks balstās uz ĪSTU sāpi (termiņi, Excel, viens cilvēks zina, papīrs, e-pasts kā sistēma, nav vēstures auditam), nevis uz klienta izsmiešanu.
 
 ## Stingrie noteikumi (no `nexpact-saturs` + Ervīna rīkojumiem)
 - Nav cenas. Nav neviena īsta klienta nosaukuma (arī ne no piedāvājumu dokumentiem). Nav "tahogrāfu".
-- Nozares tikai: spiedieniekārtu pārbaudes, kuģu glābšanas aprīkojums (1 un 5 gadi), ūdens skaitītāji (4 gadi), metroloģija, būvju tehniskā apsekošana (10 gadi), energosertifikācija (10 gadi), liftu apkope, ugunsdrošība, skursteņslauķi. Ugunsdzēšamajiem aparātiem: mazā apkope katru gadu, lielā katru 5. gadu.
-- Sistēmas funkcijas rādi TIKAI tās, kas apstiprinātas (sk. `STASTI.md` sadaļu "Apstiprinātās funkcijas"). Nesoli neko vairāk.
+- **Pozicionējums (Ervīna rīkojums 2026-12-30): NexPact taisa darba pārvaldības sistēmas JEBKURAM uzņēmumam un jebkurai nišai, pēc viņa paša darba procesa.** Nozaru saraksta ierobežojums vairs NEDER. Skitos uzņēmums parasti ir vispārīgs ("firma", "birojs", "komanda"); ja nosauc konkrētu nozari, neizdomā tās likumus, ciklus vai skaitļus (nav "tahogrāfu"). Ugunsdrošība vairs nav galvenā tēma.
+- Īpaši "Dzirdēji par NexPact?" sērijā: kanoniskā frāze "Dzirdēji par NexPact? Viņi taisa darba pārvaldības sistēmas pēc tava darba procesa."
+- **Ko drīkst solīt par sistēmu (vispārīgie stāsti):** viss vienā sistēmā; darbi, termiņi un vēsture vienuviet; redzams visai komandai (kurš ko dara); veidota pēc uzņēmuma darba procesa; strādā datorā un telefonā. Ekrānā rāda shematisku paneli (rindas, statusa čipi, sadaļas kā "Šonedēļ"), bez sīka teksta un izdomātiem datiem. Konkrētas funkcijas (rēķini, VID EDS, noliktava, e-pasta atgādinājumi 30/14/7, audita žurnāls u.c.) rādi TIKAI stāstos, kas atzīmēti ar konkrēto sistēmu no `STASTI.md` "Apstiprinātās funkcijas". Nesoli neko vairāk.
 - Produktu sauc "sistēma". Godīgums ir solījums ("Godīga atbilde jau pirmajā sarunā"), ne atteikums.
 - Gramatiku pārlasi vārdu pa vārdam (ģenitīvs pēc skaitļa, "sekot līdzi").
 

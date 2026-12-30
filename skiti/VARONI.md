@@ -20,6 +20,9 @@ Vecie īsie kodi joprojām strādā: `"A"` = ERVINS, `"B"` = KOLEGIS, `"C"` = IN
 | tālrunis / sieviete bez tēla | — | — | — | Marta `OJnzRL2uKAiSCLcAg9fP` |
 | aparāts (ugunsdzēšamais) | stāsta tēls | sk. `2026-12-28-aparats-gaida.py` | stūris | Will `bIHbv24MWmeRgasZH58o` ar `[high voice]` |
 
+## Plānotie jaunie varoņi (izveido, kad pirmo reizi vajag)
+- **PSIHOLOGS** (stāsts S5) un **MAMMA** (stāsts S10): vēl nav dzinējā. Izveido pēc noteikumiem zemāk, ar savu seju, fonu un brīvu ElevenLabs balsi, un ieraksti tabulā.
+
 ## Noteikumi
 - **Katrā skitā ir viens savs varonis, kas nav Ervīns, Kolēģis vai Inspektors** (no tabulas, kas stāstam der vislabāk, vai jauns). Jaunu varoni pievieno `dzinejs.py` (`CHARACTERS` + krāsu/`face` definīcija) un ŠAJĀ tabulā ar pazīmēm, fonu un balsi, un no tā brīža viņš ir tieši tāds visos skitos.
 - Jauns varonis nedrīkst būt esoša pārkrāsojums: atšķiras vismaz galvas forma (`hw`/`jaw`/`chin`/`chin_y`), acis (`eye_w`/`eye_h`/`lid`), deguns un viena redzama pazīme (mati, brilles, bārda, ūsas, cepure, vasarraibumi...). Krāsās neizmanto NexPact oranžo #E4551C.

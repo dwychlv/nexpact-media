@@ -2,6 +2,7 @@
 
 Ikdienas uzdevums ņem **pirmo stāstu no augšas ar statusu `gaida`**, uztaisa to pēc `STILS.md`, publicē un nomaina statusu uz `publicēts GGGG-MM-DD (Post id ...)`.
 Statusi: `gaida` | `publicēts ...` | `NEPUBLICĒT AUTOMĀTISKI` (gaida Ervīna lēmumu).
+**NexPact taisa darba pārvaldības sistēmas jebkuram uzņēmumam pēc viņa darba procesa (Ervīna rīkojums 2026-12-30).** Vispārīgajos stāstos sistēmai rāda tikai vispārīgo (sk. `STILS.md` "Ko drīkst solīt"); konkrētās funkcijas zemāk der tikai stāstiem par attiecīgo sistēmu.
 Varoņi: sk. `skiti/VARONI.md` (Ervīns, Kolēģis, Inspektors, Jānis, Klients, Grāmatvede, Jaunais, Kapteinis, Meistars). Katrā skitā viens savs varonis papildus Ervīnam/Kolēģim/Inspektoram. Katrs beidzas ar NexPact beigu kadru un vienu aicinājumu (noklusēti "Raksti TERMIŅI – parādīsim sistēmu.").
 
 ## Apstiprinātās funkcijas
@@ -19,6 +20,19 @@ Varoņi: sk. `skiti/VARONI.md` (Ervīns, Kolēģis, Inspektors, Jānis, Klients,
 ---
 
 ## Rinda (prioritāte no augšas)
+
+### Sērija "Dzirdēji par NexPact?" (vispārīgi, jebkurš uzņēmums; Ervīna rīkojums 2026-12-30)
+Uzbūve: rants -> Ervīns mierīgi klausās -> "Dzirdēji par NexPact? Viņi taisa darba pārvaldības sistēmas pēc tava darba procesa." -> ekrānā panelis -> pagrieziens. Sistēmai tikai vispārīgais (viss vienuviet, termiņi un vēsture, redzams visai komandai, pēc jūsu procesa, dators un telefons). Nozari nenosauc vai neizdomā tās faktus.
+S1. **Jaungada apņemšanās** — `gaida` (labāk 1.-2. janvārī). Visi pie galda: "Šogad sakārtošu Excel" - jau piekto gadu. Ervīns: "Es pagājušgad sakārtoju." Ekrānā panelis. Pagrieziens: "Kāda tev apņemšanās?" – "Atvaļinājums." *Savs varonis:* Jaunais vai Klients.
+S2. **Audits rīt** — `gaida`. Grāmatvede panikā: "Rīt auditori. Kurš mainīja to dokumentu? Tas ir trijās mapēs, kāds pārrakstīja failu." Ervīns ar kafiju: "Dzirdēji par NexPact?" Ekrānā katram darbam sava vēsture vienuviet. Auditors beidz agrāk un klusi jautā: "…Kur jūs to dabūjāt?" *Savs varonis:* Grāmatvede.
+S3. **Pirtī** — `gaida`. Pirtī viens nevar atslābt: "Rītdienas darbi ir kladē, klade mašīnā, mašīna pie sievas." Ervīns dvielī: "Dzirdēji par NexPact?" Ekrānā "Šonedēļ". "Var arī telefonā?" – "Var." *Jauna aina:* pirts. *Savs varonis:* Meistars.
+S4. **Makšķerēšana** — `gaida`. Uz ezera vienam telefons nerimst: "Kur mans pasūtījums?", "Kad atbrauksiet?". Ervīna telefons klusē - komanda redz, kurš ko dara. Zivs ķeras tikai mierīgajam. *Jauna aina:* ezers ar laivu. *Savs varonis:* Kapteinis.
+S5. **Pie psihologa** — `gaida`. Uzņēmējs uz dīvāna: "Katru nakti sapņoju, ka Excel neatveras." Psihologs mierīgi: "Dzirdēji par NexPact?" Pagrieziens: "Es arī pie viņiem gāju. Tagad guļu." *Savs varonis:* JAUNS - Psihologs (izveido pēc VARONI.md noteikumiem); pacients - Klients.
+S6. **Jāņos** — `gaida` (labāk jūnijā; ja rinda pienāk agrāk, izlaid un ņem nākamo). Pie ugunskura viens nevar svinēt: "Pirmdienas atskaite, neviens nezina, kur skaitļi." Ervīns ozollapu vainagā pagriež telefonu. "Tad es varu lēkt pār ugunskuru?" – "Vari." *Jauna aina:* Jāņu ugunskurs.
+S7. **Konkurenti** — `gaida`. Konferencē viens lepojas: "Pie mums 12 cilvēki strādā ar papīriem." Otrs: "Mums viens. Un viņš ir atvaļinājumā." Pirmais izvelk telefonu: "…Kā sauc?" *Savs varonis:* Klients.
+S8. **Jaunais darbinieks** — `gaida`. Pirmā diena: "Kā te viss strādā?" Vecie rāda uz kladi, sienu, klēpjdatoru, Jāņa galvu. Otrā versija: viens ekrāns, viss process. "Tas arī viss?" – "Tas arī viss." *Savs varonis:* Jaunais.
+S9. **Iestrēguši liftā** — `gaida`. Viens dusmojas, ka viss bizness iet caur viņa e-pastu. Otrs: "Dzirdēji par NexPact?" Lifts sāk braukt. "…Ātrāk nekā tavs e-pasts." *Jauna aina:* lifta kabīne. *Savs varonis:* Jaunais vai Meistars.
+S10. **Mammai izskaidrot** — `gaida`. Ervīns skaidro mammai, ko dara NexPact. "Tu taisi Excel?" – "Nē, mammu." Parāda paneli. Mamma: "A, tad tu esi Jānis." *Savs varonis:* JAUNS - Mamma (izveido pēc VARONI.md noteikumiem; balss - sieviete, nav Marta, ja tā ir tālrunim).
 
 ### Ugunsdrošība (balstīts uz apstiprinātajām funkcijām)
 1. **Jānis zina** — `publicēts 2026-12-28 (Post id 1377520052116514_122122413243517997)` (GATAVS: `skiti/stasti/2026-12-27-janis-zina.py` + visas 12 ElevenLabs balsis `skiti/balsis/2026-12-27-janis-zina/` - renderē ar `BALSIS=skiti/balsis/2026-12-27-janis-zina` un publicē). Uz katru jautājumu "Jānis zina"; Jānis atvaļinājumā, Excel viņa datorā, parole arī. Klauvē inspektors. Beigas: "Jānis zināja."
