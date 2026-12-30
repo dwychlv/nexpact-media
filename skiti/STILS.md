@@ -2,6 +2,18 @@
 
 Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darbu, kur termiņi, Excel un "viens cilvēks zina visu" noved līdz smieklīgai pēdējai frāzei. Paraugs: `skiti/stasti/2026-12-27-janis-zina.py` (Ervīnam patika).
 
+
+## FORMĀTS v3 (Ervīna rīkojums 2026-12-30) — SVARĪGĀKS PAR VISU ZEMĀK
+Ja kāds vecāks noteikums šajā failā ir pretrunā, der šis.
+1. **Pirmajā sekundē kaut kas notiek** (nevis sakustas runājoša seja): zvana telefons, ienāk inspektors / klauvē pie durvīm, Jānis ir pludmalē, kaut kas nokrīt. Skaņas efekts tieši 0. sekundē.
+2. **POV ir situācija, ko cilvēki atpazīst**, nevis mācība. Labi: "POV: termiņus zina tikai Jānis". Slikti: "POV: kā atgādināt par apkopi".
+3. **Garums 12–15 s:** problēma → pagrieziens → sistēma → viens jautājums. 4–7 kadri, katrs 1,2–2,5 s.
+4. **Vienmēr tas pats sastāvs: Jānis ir galvenais varonis**, kopā ar Ervīnu, Kolēģi un Inspektoru. Jaunus varoņus un jaunas tēmas katru reizi NEievieš (Klients, Grāmatvede u.c. tikai tad, ja stāsts bez viņiem nestrādā).
+5. **Beigās viegli atbildams jautājums**, nevis "Raksti TERMIŅI" (13 reeliem 0 komentāru). Noklusēti: "Kurš jūsu uzņēmumā ir Jānis?". Varianti: "Kas pie jums notiek, kad Jānis ir atvaļinājumā?", "Cik jums ir Jāņu?". Jautājums ir beigu kadrā UN paraksta beigās.
+6. **Katrā reelā viena lieta, ko pārsūtīt kolēģim:** joks, ko atpazīst katrs birojs, vai noderīgs fakts. Faktus NEizdomā (nekādu izdomātu statistiku) - ja nav pārbaudāma fakta, liec joku.
+7. **Sistēmu rāda vienu reizi, 3–4 s, tuvu beigām** (zīmēts panelis, tikai "Ko drīkst solīt"). Pārējais laiks pieder stāstam, ne produktam.
+- Beigu kadrs: ~2,5 s, jautājums Archivo Black 3 rindās (pēdējā oranža), zem tā mazs "NEXPACT". Bez "Raksti TERMIŅI".
+
 ## Izskats
 - **PS2 / low-poly pikseļu stils.** Pasaule zīmēta ar plakaniem poligoniem 1080x1920 koordinātās, renderēta 270x480 un palielināta x4 ar rupjiem pikseļiem. Subtitri un POV teksts ir asi virsū.
 - **Varoņi** (dzinējā `skiti/dzinejs.py`):
@@ -10,17 +22,17 @@ Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darb
   - **C = Inspektors / tehniķis**: balta ķivere, atstarojošā veste, planšete. Fons: durvis.
   - **Jānis**: blonds, saulesbrilles, havajiešu krekls. Gandrīz nekad nav birojā (pludmalē, uz pastkartes).
   - **Visi varoņi, viņu sejas, foni un balsis ir `skiti/VARONI.md` (reģistrs) un `dzinejs.py` `CHARACTERS`.** Katram varonim sava seja (galvas forma, acis, uzacis, deguns, mute, pazīmes), ne pārkrāsojums.
-  - **Katrā skitā ir viens savs varonis** papildus Ervīnam/Kolēģim/Inspektoram (Klients, Grāmatvede, Jaunais, Kapteinis, Meistars, Jānis vai jauns, ierakstīts VARONI.md). Varoņa izskatu un balsi starp skitiem nemaina.
+  - ~~Katrā skitā savs varonis~~ - ATCELTS ar formātu v3: vienmēr tas pats sastāvs, Jānis galvenais. Varoņa izskatu un balsi starp skitiem nemaina.
 - **Kompozīcija:** varonis lielā tuvplānā (`draw_char(..., 540, 975, 1.18)`), ķermenis sniedzas līdz ekrāna apakšai. POV teksts augšā (y 345-441), subtitri uz krūtīm zem zoda (sākot no y 1360, aug uz leju).
 - **Kustības:** ātri griezieni (1,2-2,5 s kadrs), galvas pagriezieni (opts `turn`, `look_cam`), noliekšanās un kustība runājot, kamera rokās (neliela šūpošanās), "stare" tuvinājums kā reakcija, rakstīšana pie klaviatūras.
 - **Krāsas:** NexPact oranžs #E4551C tikai VIENAM akcentam kadrā (atslēgas vārds subtitros, piem. "Jānis", vai viena detaļa kā līmlapiņa). Teksts #EDF0EF ar melnu kontūru.
-- **Beigu kadrs:** tīrs NexPact melnais stils: Archivo Black virsraksts 3 rindās (pēdējā oranža) + Inter aicinājums + mazs "NEXPACT". Viens aicinājums.
+- **Beigu kadrs:** tīrs NexPact melnais stils: Archivo Black virsraksts 3 rindās (pēdējā oranža) + Inter aicinājums + mazs "NEXPACT". Viens jautājums (formāts v3), nevis "Raksti TERMIŅI".
 
 ## Sērija "Dzirdēji par NexPact?" (no 2026-12-30)
 Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kārtību (papīri, Excel, e-pasts, nav vēstures auditam), eskalē 2-3 replikās; (2) **mierīgais** - Ervīns (vai cits mierīgs tēls) ar kafiju klausās un māj; (3) **frāze** "Dzirdēji par NexPact?" + viena rinda, ko mēs darām; (4) **ekrāns** - pagriež datoru/telefonu, redzams shematisks panelis; (5) **pagrieziens** - negaidīta pēdējā frāze. Vide drīkst būt arī ārpus biroja (pirts, ezers, Jāņu ugunskurs, lifts, psihologa kabinets) - jaunas ainas zīmē plakano poligonu stilā un, ja noderēs vēlāk, pārcel uz `dzinejs.py`.
 
 ## Teksts un skaņa
-- **Garums 30-45 s**, 12-20 kadri + beigu kadrs.
+- **Garums 12-15 s** (formāts v3), 4-7 kadri + ~2,5 s beigu kadrs ar jautājumu.
 - **Pirmais kadrs:** POV teksts + pirmā replika redzama jau nultajā kadrā. Galvenā doma skaidra līdz 5. sekundei.
 - **Subtitri** = replikas. Īsas (līdz ~25 rakstzīmēm), lai ietilpst 1-2 rindās; Inter Bold 80 px.
 - **Balsis: TIKAI ElevenLabs (Ervīna rīkojums 2026-12-27). NEKAD espeak robotbalss un nekad jauktas balsis.**
@@ -46,7 +58,7 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 2. Uzraksti scenāriju kā tekstu (POV rinda + visas replikas + beigu kadra teksts) un pārlasi kopā: vai joks strādā, vai eskalācija ir, vai pēdējā frāze ir negaidīta.
 3. Izveido `skiti/stasti/GGGG-MM-DD-<isais-nosaukums>.py` pēc parauga faila. Jaunus rekvizītus/ainas zīmē kā funkcijas `scenes={"nosaukums": f(ctx, t, rel, info)}` tajā pašā plakano poligonu stilā (`poly`, `oct_`, `draw_char`). Ja aina noderēs vēlāk, pārcel to uz `dzinejs.py`.
 4. Ģenerē ElevenLabs balsis (sk. "Balsis") uz `skiti/balsis/<fails bez .py>/`, tad `BALSIS=skiti/balsis/<fails bez .py> python3 skiti/stasti/<fails>.py reels/GGGG-MM-DD-skits-<nosaukums>.mp4`. Stāsta skriptā `__main__` daļu ņem no parauga (tā nolasa `BALSIS` mapi un padod `voice_files`).
-5. Pārbaude (arī skaņa: `ffmpeg -i fails.mp4 -af volumedetect -vn -f null -` - jābūt dzirdamam audio; balsis tikai ElevenLabs): izvelc kadrus ar `ffmpeg -ss T -i ... -frames:v 1`, apskati vismaz pirmo, vienu vidū un beigu kadru (garumzīmes, subtitri neaizsedz seju, viens oranžs akcents). `ffprobe`: 1080x1920, 30 fps, 30-45 s, ir audio. Vēlams < 8 MB.
+5. Pārbaude (arī skaņa: `ffmpeg -i fails.mp4 -af volumedetect -vn -f null -` - jābūt dzirdamam audio; balsis tikai ElevenLabs): izvelc kadrus ar `ffmpeg -ss T -i ... -frames:v 1`, apskati vismaz pirmo, vienu vidū un beigu kadru (garumzīmes, subtitri neaizsedz seju, viens oranžs akcents). `ffprobe`: 1080x1920, 30 fps, 12-15 s, ir audio. Vēlams < 8 MB.
 6. Vāks: pirmais kadrs kā PNG.
 
 ## Varoņu zīmēšanas labojumi (2026-12-28)

@@ -3,7 +3,7 @@
 Ikdienas uzdevums ņem **pirmo stāstu no augšas ar statusu `gaida`**, uztaisa to pēc `STILS.md`, publicē un nomaina statusu uz `publicēts GGGG-MM-DD (Post id ...)`.
 Statusi: `gaida` | `publicēts ...` | `NEPUBLICĒT AUTOMĀTISKI` (gaida Ervīna lēmumu).
 **NexPact taisa darba pārvaldības sistēmas jebkuram uzņēmumam pēc viņa darba procesa (Ervīna rīkojums 2026-12-30).** Vispārīgajos stāstos sistēmai rāda tikai vispārīgo (sk. `STILS.md` "Ko drīkst solīt"); konkrētās funkcijas zemāk der tikai stāstiem par attiecīgo sistēmu.
-Varoņi: sk. `skiti/VARONI.md` (Ervīns, Kolēģis, Inspektors, Jānis, Klients, Grāmatvede, Jaunais, Kapteinis, Meistars). Katrā skitā viens savs varonis papildus Ervīnam/Kolēģim/Inspektoram. Katrs beidzas ar NexPact beigu kadru un vienu aicinājumu (noklusēti "Raksti TERMIŅI – parādīsim sistēmu.").
+Varoņi: sk. `skiti/VARONI.md` (Ervīns, Kolēģis, Inspektors, Jānis, Klients, Grāmatvede, Jaunais, Kapteinis, Meistars). **Formāts v3 (2026-12-30, sk. STILS.md):** 12–15 s, darbība pirmajā sekundē, atpazīstams POV, vienmēr tas pats sastāvs ar Jāni galvenajā lomā, sistēma vienreiz 3–4 s tuvu beigām, beigās jautājums "Kurš jūsu uzņēmumā ir Jānis?" (vai variants).
 
 ## Apstiprinātās funkcijas
 
@@ -20,6 +20,23 @@ Varoņi: sk. `skiti/VARONI.md` (Ervīns, Kolēģis, Inspektors, Jānis, Klients,
 ---
 
 ## Rinda (prioritāte no augšas)
+
+### Sērija "Jānis" (FORMĀTS v3: 12–15 s, Jānis galvenais; ŅEM ŠOS PIRMOS)
+Uzbūve: 0 s darbība + skaņa → problēma (Jānis vienīgais zina) → pagrieziens → sistēma 3–4 s → jautājums. Sistēmai tikai vispārīgais. Sastāvs: Jānis, Ervīns, Kolēģis, Inspektors.
+J1. **Jānis atvaļinājumā** — `gaida`. POV: "termiņus zina tikai Jānis". 0 s: zvana telefons, Kolēģis: "Kad mūsu termiņš?" Skatās uz Jāņa tukšo krēslu. Jānis pludmalē, viņa telefons vibrē smiltīs; viņš uzliek brilles. Ervīns pagriež ekrānu: visi termiņi vienuviet (3 s). Jautājums: "Kurš jūsu uzņēmumā ir Jānis?"
+J2. **Jāņa parole** — `gaida`. POV: "Excel ir Jāņa datorā". 0 s: Excel uzlec paroles logs. Kolēģis zvana Jānim; Jānis pludmalē: "Parole ir uz līmlapiņas." Līmlapiņa uz monitora: "PAROLE: uz līmlapiņas." Ervīns atver sistēmu (3 s) - nekādu paroļu medību. Jautājums: "Kur pie jums glabājas Jāņa parole?"
+J3. **Inspektors pie durvīm** — `gaida`. POV: "pārbaude šodien, Jānis - rīt". 0 s: klauvē, ienāk Inspektors. Visi skatās uz Jāņa krēslu, kur stāv kartons "Būšu rīt". Inspektors apsēžas un gaida. Ervīns parāda sistēmu: viss ir (3 s). Inspektors: "…Un kur ir Jānis?" Jautājums: "Kurš jūsu uzņēmumā ir Jānis?"
+J4. **Jānis aiziet** — `gaida`. POV: "Jāņa pēdējā darba diena". 0 s: Jānis ar kasti iziet pa durvīm; kastē mape "TERMIŅI". Ervīns: "…Jāni. Mape." Jānis lēnām atdod. Ervīns: "Un galvu?" Sistēma (3 s): zināšanas paliek uzņēmumā. Jautājums: "Kas pie jums aiziet kopā ar Jāni?"
+J5. **Jāņa rokraksts** — `gaida`. POV: "Jānis visu pierakstīja". 0 s: Kolēģis ar lupu pie Jāņa piezīmes: "Tas ir 15.03… vai 16.08?" Klauvē. Ervīns parāda sistēmu (3 s). Jautājums: "Kurš pie jums atšifrē Jāņa rokrakstu?"
+J6. **Jānis zvana no pludmales** — `gaida`. POV: "Jānis atvaļinājumā. Teorētiski." 0 s: zvana; tas ir Jānis no pludmales: "Rīt termiņš! Kurš zvana klientam?" Ervīns: "Jāni, tev atvaļinājums." Jānis: "Termiņiem nav atvaļinājuma." Sistēma (3 s): atgādina komandai pati. Jānis beidzot noliek telefonu un apguļas. Jautājums: "Kurš pie jums strādā arī atvaļinājumā?"
+J7. **Jānis atgriežas** — `gaida`. POV: "Jānis atgriežas no atvaļinājuma". 0 s: durvis atveras, ienāk iedegušais Jānis: "Ko es nokavēju?" Kolēģis: "Neko." Sistēma (3 s): viss izdarīts laikā. Jānis paskatās kamerā, uzliek brilles un iziet atpakaļ. Jautājums: "Cik ilgi jūsu uzņēmums izdzīvotu bez Jāņa?"
+J8. **Divi Jāņi** — `gaida`. POV: "darbā pieņēma vēl vienu Jāni". 0 s: zvana telefons: "Jānis zina." Abi Jāņi viens otru: "Kurš Jānis?" Plecu raustīšana. Sistēma (3 s). Jautājums: "Cik jums ir Jāņu?" (Otrs Jānis = Kolēģis ar uzrakstu "JĀNIS 2" uz krūtīm, NE jauns varonis.)
+J9. **Jānis ir slims** — `gaida`. POV: "Jānis paziņoja, ka ir slims". 0 s: telefons ievibrējas, ekrānā ziņa "Esmu slims." Kolēģis lēnām pagriežas uz kalendāru ar sarkanu apli "ŠODIEN". Sistēma (3 s): komanda redz, kas jādara. Jautājums: "Ko jūs darāt, kad Jānis saslimst?"
+J10. **Jānis Jāņos** — `gaida` (TIKAI jūnijā; līdz tam izlaid). POV: "Jāņi, bet Jānim zvana darbs". 0 s: ugunskurs, Jāņa telefons zvana. Sistēma (3 s). Jautājums: "Vai jūsu Jānis Jāņos ir brīvs?"
+
+### Vecākie stāsti (pirms formāta v3)
+Ņem tikai, kad sērija "Jānis" beigusies, un TIKAI pārrakstot formātā v3 (12–15 s, Jānis galvenais, jautājums beigās). Melnraksti `2026-12-30-pirti.py` un `2026-12-30-lifts.py` ir vecajā formātā (25–29 s, citi varoņi) - pirms publicēšanas jāpārveido.
+
 
 ### Sērija "Dzirdēji par NexPact?" (vispārīgi, jebkurš uzņēmums; Ervīna rīkojums 2026-12-30)
 Uzbūve: rants -> Ervīns mierīgi klausās -> "Dzirdēji par NexPact? Viņi taisa darba pārvaldības sistēmas pēc tava darba procesa." -> ekrānā panelis -> pagrieziens. Sistēmai tikai vispārīgais (viss vienuviet, termiņi un vēsture, redzams visai komandai, pēc jūsu procesa, dators un telefons). Nozari nenosauc vai neizdomā tās faktus.

@@ -21,10 +21,10 @@ Vecie īsie kodi joprojām strādā: `"A"` = ERVINS, `"B"` = KOLEGIS, `"C"` = IN
 | aparāts (ugunsdzēšamais) | stāsta tēls | sk. `2026-12-28-aparats-gaida.py` | stūris | Will `bIHbv24MWmeRgasZH58o` ar `[high voice]` |
 
 ## Plānotie jaunie varoņi (izveido, kad pirmo reizi vajag)
-- **PSIHOLOGS** (stāsts S5) un **MAMMA** (stāsts S10): vēl nav dzinējā. Izveido pēc noteikumiem zemāk, ar savu seju, fonu un brīvu ElevenLabs balsi, un ieraksti tabulā.
+- **PSIHOLOGS** (stāsts S5) un **MAMMA** (stāsts S10): vēl nav dzinējā; formātā v3 tos neievieš bez Ervīna ziņas. Izveido pēc noteikumiem zemāk, ar savu seju, fonu un brīvu ElevenLabs balsi, un ieraksti tabulā.
 
 ## Noteikumi
-- **Katrā skitā ir viens savs varonis, kas nav Ervīns, Kolēģis vai Inspektors** (no tabulas, kas stāstam der vislabāk, vai jauns). Jaunu varoni pievieno `dzinejs.py` (`CHARACTERS` + krāsu/`face` definīcija) un ŠAJĀ tabulā ar pazīmēm, fonu un balsi, un no tā brīža viņš ir tieši tāds visos skitos.
+- **Formāts v3 (2026-12-30): vienmēr tas pats sastāvs - JĀNIS ir galvenais varonis, kopā ar Ervīnu, Kolēģi un Inspektoru.** Pārējos reģistra varoņus ņem tikai, ja stāsts bez viņiem nestrādā; jaunus varoņus neievieš bez Ervīna ziņas. Ja jauns varonis tomēr vajadzīgs, viņu pievieno `dzinejs.py` (`CHARACTERS` + krāsu/`face` definīcija) un ŠAJĀ tabulā ar pazīmēm, fonu un balsi, un no tā brīža viņš ir tieši tāds visos skitos.
 - Jauns varonis nedrīkst būt esoša pārkrāsojums: atšķiras vismaz galvas forma (`hw`/`jaw`/`chin`/`chin_y`), acis (`eye_w`/`eye_h`/`lid`), deguns un viena redzama pazīme (mati, brilles, bārda, ūsas, cepure, vasarraibumi...). Krāsās neizmanto NexPact oranžo #E4551C.
 - Varoņa izskatu, fonu un balsi starp skitiem NEKAD nemaina. Ja kaut kas jālabo, labo definīciju, un tas izlabojas visur.
 - Balsis tikai ElevenLabs; balss katram varonim fiksēta šajā tabulā. Jaunam varonim izvēlas balsi ar `creative_list_voices` (vēlams premade), kas vēl nav aizņemta, un ieraksta tabulā.
