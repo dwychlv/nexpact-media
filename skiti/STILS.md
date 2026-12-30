@@ -3,6 +3,9 @@
 Ikdienas reels tagad ir **pikseļu skits**: īss, sauss, absurds humors par darbu, kur termiņi, Excel un "viens cilvēks zina visu" noved līdz smieklīgai pēdējai frāzei. Paraugs: `skiti/stasti/2026-12-27-janis-zina.py` (Ervīnam patika).
 
 
+## STILS: 2D PIKSEĻU SKITI (Ervīna lēmums 2026-12-30)
+3D low-poly virziens (`skiti/3d/`, `2026-12-30-janis-3d.py`) NAV apstiprināts - neizmanto. Ikdienas video taisām ar 2D dzinēju (`dzinejs.py`).
+
 ## ELEVENLABS TIKAI BALSĪM (Ervīna rīkojums 2026-12-30)
 ElevenLabs lieto TIKAI balsu ģenerēšanai. Attēlus un video ar ElevenLabs (vai citiem AI attēlu/video rīkiem) NEĢENERĒ. Vizuālo daļu taisām paši: 2D dzinējs (`dzinejs.py`) vai 3D low-poly (Blender, `skiti/3d/`).
 
