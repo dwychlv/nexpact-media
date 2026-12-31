@@ -105,3 +105,9 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 ## Guļus poza (2026-12-30)
 - `draw_recline(ctx, c, hip_x, hip_y, s=0.34, ..., phone=True)` - varonis pilnā augumā atlaidies sauļošanās krēslā (sāna skats), tas pats ķermenis un seja no definīcijas; atgriež galvas centru (kamerai/efektiem). Paraugs: `skiti/stasti/2026-12-30-janis-atvalinajuma.py` (plāns kadrs z=1, zvanos kamera pietuvojas sejai līdz 2x).
 - Ainas fonu zīmē ar rezervi (±600 px), lai pietuvinājumā un kameras šūpošanā nerodas melnas malas.
+
+## Varoņu zīmēšanas labojumi (2026-12-31, J2 "Jāņa parole")
+- Kolēģis zvana caur SAVĀM austiņām ar mikrofonu (no definīcijas), nevis ar telefonu rokā - telefons pie auss pāri austiņām izskatās nepareizi.
+- Rokas pie klaviatūras (skats pār plecu): klaviatūra un plaukstas zem subtitriem (y ≈ 1540), piedurknes slīpi no kadra apakšējiem stūriem. Vertikālas piedurknes no apakšas izskatās pēc stabiem, un subtitri aizsedza plaukstas.
+- Ervīna fona laterna ir oranža: sistēmas kadrā (kur tuvākā termiņa čips ir oranžs) fonu zīmē bez laternas (`wood_no_lantern` J2 skriptā), lai kadrā ir tikai viens oranžs akcents.
+- ElevenLabs balsis bieži ir lēnas (skits pāri 15 s): oriģinālu glabā `balsis/<stāsts>/orig/`, video lieto to pašu ierakstu ar `atempo=1.25` un saīsinātām pauzēm (`silenceremove`). Balss tā pati, mainās tikai temps.
