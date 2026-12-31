@@ -183,7 +183,7 @@ def scene_sistema(ctx, t, rel, info):
 SHOTS = [
     ("parole", "KOLEGIS", "Atkal nepareizi!", 1.5, ""),
     ("zvans", "KOLEGIS", "Jāni, kāda parole?", 1.6, "angry"),
-    ("janis", "JANIS", "Parole ir uz līmlapiņas.", 2.0, "", {"phone": True, "talk": True, "mood": "smug", "zoom_from": 1.5, "zoom": 1.7}),
+    ("janis", "JANIS", "Parole ir uz līmlapiņas.", 2.0, "", {"phone": True, "talk": True, "mood": "smug", "zoom_from": 1.0, "zoom": 1.0}),
     ("lapina", "KOLEGIS", "Parole… uz līmlapiņas.", 2.0, ""),
     ("sistema", "ERVINS", "Sistēmā to redz visa komanda.", 3.0, ""),
     ("end", None, "", 2.3, ""),
