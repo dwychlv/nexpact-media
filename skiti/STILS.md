@@ -112,3 +112,8 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 - Ervīna fona laterna ir oranža: sistēmas kadrā (kur tuvākā termiņa čips ir oranžs) fonu zīmē bez laternas (`wood_no_lantern` J2 skriptā), lai kadrā ir tikai viens oranžs akcents.
 - ElevenLabs balsis bieži ir lēnas (skits pāri 15 s): oriģinālu glabā `balsis/<stāsts>/orig/`, video lieto to pašu ierakstu ar `atempo=1.25` un saīsinātām pauzēm (`silenceremove`). Balss tā pati, mainās tikai temps.
 - Jānis sauļošanās krēslā (`draw_recline`, J1 `scene_janis`): replikas kadrā lieto plāno kadru `zoom` 1.0. Jau ar 1.15 nogriežas kājas, ar 1.5–1.7 - puse ķermeņa (Ervīns 2026-12-31: "pusnogriezts ķermenis"). Ja vajag tuvplānu, tad tikai sejai (≥2.0, galva centrā), nevis pusķermenis.
+
+## Varoņu zīmēšanas labojumi (2027-01-01, J3 "Inspektors pie durvīm")
+- Varoņu lapā (tuvplāni un pilns augums) kļūdu nebija.
+- Zīme uz krēsla atzveltnes plānā kadrā jāliek augšā (virs y ≈ 1280): ar pietuvinājumu ap y 900 zīme noslīdēja zem subtitriem. Pietuvinājuma centru plānajos kadros ar rekvizītu krēsla augstumā liek y ≈ 1150 un zoom ≤ 1.15.
+- Durvju aina (`scene_durvis` J3 skriptā): klauvējiena viļņi redzami jau 0. kadrā, durvis atveras 0,2–0,5 s, Inspektors pilnā augumā (`draw_full`) gaitenī; vērtni zīmē PĒC varoņa (tā ir priekšā).
