@@ -117,3 +117,9 @@ Uzbūve katrai epizodei: (1) **rants** - kāds sūdzas par novecojušu darba kā
 - Varoņu lapā (tuvplāni un pilns augums) kļūdu nebija.
 - Zīme uz krēsla atzveltnes plānā kadrā jāliek augšā (virs y ≈ 1280): ar pietuvinājumu ap y 900 zīme noslīdēja zem subtitriem. Pietuvinājuma centru plānajos kadros ar rekvizītu krēsla augstumā liek y ≈ 1150 un zoom ≤ 1.15.
 - Durvju aina (`scene_durvis` J3 skriptā): klauvējiena viļņi redzami jau 0. kadrā, durvis atveras 0,2–0,5 s, Inspektors pilnā augumā (`draw_full`) gaitenī; vērtni zīmē PĒC varoņa (tā ir priekšā).
+
+## Varoņu zīmēšanas labojumi (2027-01-02, J4 "Jānis aiziet")
+- Varoņu lapā (tuvplāni un pilns augums) kļūdu nebija.
+- Uzraksts uz mazas mapes/etiķetes (plānā kadrā, mērogs ~0.7): Archivo Black ≤ 21 px un etiķete platāka par tekstu; ar 27 px "TERMIŅI" izgāja ārpus etiķetes.
+- Kaste rokās pilnā augumā: `arms="down"`, kaste priekšā rumpim (y ≈ 780–980 varoņa koordinātās), plaukstas kā ovāli uz kastes sāniem no varoņa `skin`. Paraugs `box()` J4 skriptā.
+- Balsis: `orig/` + `silenceremove` (pauzes >0,25 s) + `atempo=1.15`; ar 4 replikām un 1,6 s kadriem skits bija 11,6 s, tāpēc bezvārdu darbības kadram (mapes atdošana) dod ~2 s.
